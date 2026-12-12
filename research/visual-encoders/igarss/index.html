@@ -30,8 +30,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Noto+Sans:ital,wght@0,400;0,600;1,400&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&amp;family=Noto+Sans:ital,wght@0,400;0,600;1,400&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
   <link rel="stylesheet" href="../../../css/site.css">
+  <link rel="stylesheet" href="../../../css/projects.css">
   <script>document.documentElement.className = 'js';</script>
   <script src="../../../js/site.js" defer></script>
   <script type="application/ld+json">
@@ -59,7 +60,7 @@
 </head>
 
 
-<body>
+<body class="proj proj--igarss">
   <a class="skip" href="#main">Skip to content</a>
   <!-- site-header -->
   <header class="site-header">
@@ -78,7 +79,7 @@
   <!-- /site-header -->
 
   <main id="main">
-    <header class="page-hero">
+    <header class="page-hero ph-igarss">
       <div class="wrap">
         <p class="crumbs"><a href="../../../">Home</a> / <a href="../../../#publications">Publications</a> / IGARSS 2026 benchmark</p>
         <p class="label">IGARSS 2026</p>
@@ -295,7 +296,7 @@
         <li>Results describe encoder behaviour with one lightweight decoder; other decoders may change the ranking.</li>
         <li>The CNN and Transformer references are single encoders. Broader baselines such as SegFormer and Swin-UNet are not included.</li>
         <li>Repeated seeds were run only for the strongest model in each family. All encoders start from ImageNet-1K weights, and throughput was measured on one GPU type.</li></ul></div>
-        <div class="callout" style="margin-top:16px"><h3>Continued research: IEEE JSTARS journal extension</h3><p>The benchmark is being extended into an ongoing IEEE JSTARS journal paper. <a href="../jstars-extension/">Read the overview of the extension</a>.</p></div>
+        <div class="callout callout--next"><h3>Continued research: IEEE JSTARS journal extension</h3><p>The benchmark is being extended into an ongoing IEEE JSTARS journal paper. <a href="../jstars-extension/">Read the overview of the extension</a>.</p></div>
       </div>
     </section>
 

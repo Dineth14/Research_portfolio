@@ -29,8 +29,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Noto+Sans:ital,wght@0,400;0,600;1,400&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&amp;family=Noto+Sans:ital,wght@0,400;0,600;1,400&amp;display=swap">
   <link rel="stylesheet" href="../../css/site.css">
+  <link rel="stylesheet" href="../../css/projects.css">
   <script>document.documentElement.className = 'js';</script>
   <script src="../../js/site.js" defer></script>
   <script type="application/ld+json">
@@ -57,7 +58,7 @@
 </head>
 
 
-<body>
+<body class="proj proj--refine">
   <a class="skip" href="#main">Skip to content</a>
   <!-- site-header -->
   <header class="site-header">
@@ -76,9 +77,12 @@
   <!-- /site-header -->
 
   <main id="main">
-    <header class="page-hero">
-      <div class="wrap">
+    <header class="page-hero ph-refine">
+<div class="wrap">
         <p class="crumbs"><a href="../../">Home</a> / <a href="../../#publications">Publications</a> / MambaRefine-CD</p>
+</div>
+<div class="wrap hero-split">
+<div class="hero-text">
         <p class="label">MERCon 2026</p>
         <h1><span class="wordmark">MambaRefine-CD</span><span class="sr-only">: </span><span class="ptitle">MambaVision with Region-Boundary Temporal Refinement</span></h1>
         <p class="authors"><span><strong>Dineth Perera</strong></span> <span>Thaariq Firdous</span> <span>Oshadha Samarakoon</span> <span>Roshan Godaliyadda</span> <span>Parakrama Ekanayake</span> <span>Vijitha Herath</span></p>
@@ -91,12 +95,18 @@
           <li><a class="btn" href="https://huggingface.co/dineth18/MambaRefine-CD"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5v9L12 21l9-4.5v-9z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg>Checkpoints</a></li>
           <li><a class="btn" href="#citation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7H5v6h4v-2M19 7h-4v6h4v-2M9 13c0 2-1 3-3 4M19 13c0 2-1 3-3 4"/></svg>BibTeX</a></li>
         </ul>
-        <figure class="media">
-          <div class="media-frame"><button class="zoom" type="button" data-full="../../assets/img/mambarefine/architecture-1600.webp"><img src="../../assets/img/mambarefine/architecture-1600.webp" srcset="../../assets/img/mambarefine/architecture-800.webp 800w, ../../assets/img/mambarefine/architecture-1600.webp 1600w" sizes="(max-width: 1150px) 100vw, 1100px" width="1600" height="467" alt="Architecture diagram. Two images pass through a shared MambaVision encoder. At each of four scales a D-RBI module forms paired, absolute-difference and signed-difference features and splits them into a regional stream and a Sobel-conditioned boundary stream. The regional stream is decoded by a multi-scale ARF-FPN into coarse logits; the finest boundary feature, the coarse logits and their Sobel edges feed a refinement head whose output, scaled by 0.1 tanh, is added to the coarse logits."></button></div>
-          <figcaption><b>Figure 1 from the paper.</b> A shared MambaVision encoder (1) feeds D-RBI modules (2), which split temporal evidence into a regional stream and a boundary stream. The regional stream is decoded by ARF-FPN into a coarse change map (3), and the finest boundary feature drives a bounded residual correction (4).</figcaption>
-        </figure>
-      </div>
-    </header>
+</div>
+<figure class="hero-plate">
+<div class="plate">
+<div><img src="../../assets/img/mambarefine/viewer/dsifn-4-t1.webp" width="557" height="557" alt="DSIFN-CD test image of the area before the change (T1)"><span class="t">T1</span></div>
+<div><img src="../../assets/img/mambarefine/viewer/dsifn-4-t2.webp" width="557" height="557" alt="The same area after the change (T2), with new buildings"><span class="t">T2</span></div>
+<div><img src="../../assets/img/mambarefine/viewer/dsifn-4-ours.webp" class="mask" width="557" height="557" alt="MambaRefine-CD change prediction for this pair: changed pixels in white"><span class="t">MambaRefine-CD</span></div>
+<div><img src="../../assets/img/mambarefine/viewer/dsifn-4-boundary.webp" width="557" height="557" alt="Predicted (cyan) and ground-truth (yellow) change boundaries drawn over T2"><span class="t">Boundaries</span></div>
+</div>
+<figcaption>A DSIFN-CD pair from the paper's qualitative results: before (T1), after (T2), the MambaRefine-CD prediction, and its boundaries (cyan) against the ground truth (yellow).</figcaption>
+</figure>
+</div>
+</header>
 
     <section class="band band--tight" aria-label="Headline results">
       <div class="wrap">
@@ -119,6 +129,10 @@
     <section class="band band--muted" aria-labelledby="method">
       <div class="wrap">
         <div class="head"><p class="label">Method</p><h2 id="method">Region–boundary temporal refinement</h2><p class="lead">The four stages follow the numbering of Figure 1. Region and boundary evidence stay separate until a bounded final correction.</p></div>
+        <figure class="media media--method">
+          <div class="media-frame"><button class="zoom" type="button" data-full="../../assets/img/mambarefine/architecture-1600.webp"><img src="../../assets/img/mambarefine/architecture-1600.webp" srcset="../../assets/img/mambarefine/architecture-800.webp 800w, ../../assets/img/mambarefine/architecture-1600.webp 1600w" sizes="(max-width: 1150px) 100vw, 1100px" width="1600" height="467" alt="Architecture diagram. Two images pass through a shared MambaVision encoder. At each of four scales a D-RBI module forms paired, absolute-difference and signed-difference features and splits them into a regional stream and a Sobel-conditioned boundary stream. The regional stream is decoded by a multi-scale ARF-FPN into coarse logits; the finest boundary feature, the coarse logits and their Sobel edges feed a refinement head whose output, scaled by 0.1 tanh, is added to the coarse logits."></button></div>
+          <figcaption><b>Figure 1 from the paper.</b> A shared MambaVision encoder (1) feeds D-RBI modules (2), which split temporal evidence into a regional stream and a boundary stream. The regional stream is decoded by ARF-FPN into a coarse change map (3), and the finest boundary feature drives a bounded residual correction (4).</figcaption>
+        </figure>
         <ol class="stages">
           <li class="stage"><div class="stage-body"><h3>Shared encoding</h3><p>Both images pass through the same patch embedding and the same pretrained MambaVision-S encoder, giving features <math><msubsup><mi>F</mi><mn>1</mn><mi>ℓ</mi></msubsup></math> and <math><msubsup><mi>F</mi><mn>2</mn><mi>ℓ</mi></msubsup></math> at four scales, from 1/4 to 1/32 of the input resolution. Sharing weights keeps both dates in one feature space, so later differences mostly reflect scene change rather than encoder mismatch.</p></div></li>
           <li class="stage"><div class="stage-body"><h3>Differential region–boundary interaction (D-RBI)</h3><p>At every scale, D-RBI stacks four views of the pair and compresses them with a 1×1 convolution <math><msub><mi>φ</mi><mi>ℓ</mi></msub></math>:</p>
@@ -226,7 +240,7 @@
       </div>
     </section>
 
-    <section class="band band--muted" aria-labelledby="qual-h">
+    <section class="band band--forest" aria-labelledby="qual-h">
       <div class="wrap">
         <div class="head"><p class="label">Qualitative results</p><h2 id="qual-h">Change maps on DSIFN-CD and WHU-CD</h2><p class="lead">The viewer below uses the panels of the paper's Figure 2. Drag the divider to compare the two dates, and switch the right-hand panel between the ground truth, a baseline, MambaRefine-CD's prediction, its error map and a boundary overlay.</p></div>
         <div class="demo"><div class="viewer" data-cd-viewer data-base="../../assets/img/mambarefine/viewer/">

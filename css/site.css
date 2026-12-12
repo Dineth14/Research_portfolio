@@ -467,3 +467,17 @@ ul.plain li { color: var(--ink-2); line-height: 1.6; margin-bottom: 6px; }
   .site-nav a { padding: 8px 4px; font-size: .84rem; }
   .wordmark { font-size: 1.95rem; }
 }
+
+/* each project's own accent, as a quiet cue on the homepage (see css/projects.css) */
+.acc-orbit { --acc: #3f5d7d; --acc-line: #c29b71; }
+.acc-refine { --acc: #2b654d; }
+.acc-igarss { --acc: #775f35; --acc-line: #303c49; }
+.acc-jstars { --acc: #2d6475; }
+.acc-hazard { --acc: #8a5a3c; --acc-line: #ae8062; }
+.acc-audit { --acc: #57506e; }
+.paper[class*="acc-"] { box-shadow: inset 0 3px 0 var(--acc-line, var(--acc)); }
+.paper[class*="acc-"] .kicker, .card[class*="acc-"] .kicker { color: var(--acc); }
+.card[class*="acc-"]::before { background: var(--acc-line, var(--acc)); }
+/* the protocol facts grid collapses on narrow screens (this rule must follow the 6-column definition above) */
+@media (max-width: 1023px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .facts { grid-template-columns: minmax(0, 1fr); } }

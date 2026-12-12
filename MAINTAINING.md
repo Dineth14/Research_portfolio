@@ -12,7 +12,8 @@ research/visual-encoders/igarss/            IGARSS 2026 paper page
 research/visual-encoders/jstars-extension/  ongoing JSTARS extension
 research/multi-hazard/, active-auditing/    short overviews of ongoing and prospective work
 projects/<old-name>/index.html              redirects from the old URLs; keep them
-css/site.css                                all styles (tokens at the top)
+css/site.css                                shared styles (tokens at the top)
+css/projects.css                            per-project identities, loaded only by the six research pages
 js/site.js                                  BibTeX copy, the two real-data viewers, the IGARSS chart, figure lightbox
 assets/                                     favicon, Open Graph cards, images
 Documents/Dineth_Research_CV.pdf            built from cv/Dineth_Research_CV.tex
@@ -21,6 +22,7 @@ cv/                                         CV source (not deployed)
 tools/sync_chrome.py                        stamps the shared header and footer (not deployed)
 tools/build_assets.py                       regenerates assets/img and assets/og (not deployed)
 tools/build_home_figures.py                 hero mosaic, homepage publication grids, portrait (not deployed)
+tools/build_motifs.py                       abstract SVG motifs for the project pages (not deployed)
 images/                                     source images for the build script (not deployed)
 ```
 
@@ -35,6 +37,21 @@ Pages work without JavaScript; the viewers and the chart only add to content alr
 The visual language follows paper companion sites such as EAGLE: full-width bands that alternate between white and a pale blue-grey (`band`, `band--muted`), centred section heads with a small label (`head`, `label`), framed figures (`media-frame`, `fig-wrap`), result tables in cards with the paper's own row highlighted (`table-card`, `tr.ours`), numbered method stages (`stages`), headline numbers (`stats`) and a dark BibTeX block (`code-card`). Type is Google Sans for headings and controls and Noto Sans for text. Colours are the tokens at the top of `css/site.css`.
 
 Every headline number in a `stat` or `kpi` must be copied from a table on the same paper page. The hero mosaic is made only from released paper imagery; rebuild it with `python tools/build_home_figures.py`.
+
+## Project identities
+
+Each research page sets `<body class="proj proj--KEY">` (orbit, refine, igarss, jstars, hazard, audit) and loads `css/projects.css` after `site.css`. The theme re-points the shared colour tokens (`--brand`, `--ink`, `--line`, ...), so buttons, tables, viewers and the BibTeX block follow it. It also gives the page its own hero composition (`ph-KEY`), background and heading face:
+
+| Page | Identity | Heading face |
+|---|---|---|
+| ORBIT-Mamba | dark navy introduction with abstract orbit lines, margin labels | Google Sans, IBM Plex Mono |
+| MambaRefine-CD | real change pair in the hero, deep-green band for the viewer | Google Sans |
+| IGARSS benchmark | ivory technical report, numbered sections, ruled tables | Source Serif 4, IBM Plex Mono |
+| JSTARS extension | cool palette with an abstract graticule | Source Serif 4 |
+| Multi-hazard dataset | atlas plate: earth tones, synthetic contours, a map-style key | Newsreader |
+| Active auditing | mathematical paper: STIX type, numbered sections, "Remark", sampling lattice | STIX Two Text |
+
+The motifs in `assets/img/motifs/` are generated (`python tools/build_motifs.py`) and depict no model, dataset, place or result. Keep scientific colours (masks, class colours, chart families) unchanged whatever the theme. On the homepage, each project's accent appears only as the kicker colour and a 3 px line (`acc-KEY`).
 
 ## Shared header and footer
 
