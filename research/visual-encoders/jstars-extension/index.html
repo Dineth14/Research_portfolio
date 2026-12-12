@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beyond Accuracy: Understanding Visual Encoder Capabilities, Failure Modes, and Geographical Generalization in Remote Sensing</title>
+  <meta name="description" content="Ongoing IEEE JSTARS journal extension of the IGARSS 2026 visual-encoder benchmark (working title).">
+  <link rel="canonical" href="https://dineth14.github.io/Research_portfolio/research/visual-encoders/jstars-extension/">
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Beyond Accuracy: Understanding Visual Encoder Capabilities, Failure Modes, and Geographical Generalization in Remote Sensing">
+  <meta property="og:description" content="Ongoing IEEE JSTARS journal extension of the IGARSS 2026 visual-encoder benchmark (working title).">
+  <meta property="og:url" content="https://dineth14.github.io/Research_portfolio/research/visual-encoders/jstars-extension/">
+  <meta property="og:image" content="https://dineth14.github.io/Research_portfolio/assets/og/home.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Noto+Sans:ital,wght@0,400;0,600;1,400&display=swap">
+  <link rel="stylesheet" href="../../../css/site.css">
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <!-- site-header -->
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-name" href="../../../">Dineth <span class="mid">Tharuka </span>Perera</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../../../">Home</a></li>
+          <li><a href="../../../#publications">Publications</a></li>
+          <li><a href="../../../#research">Research</a></li>
+          <li><a href="../../../Documents/Dineth_Research_CV.pdf">CV</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <!-- /site-header -->
+
+  <main id="main">
+    <header class="page-hero page-hero--short">
+      <div class="wrap">
+        <p class="crumbs"><a href="../../../">Home</a> / <a href="../../../#research">Ongoing research</a> / JSTARS extension</p>
+        <p class="label">Journal extension</p>
+        <h1 class="ptitle ptitle--solo">Beyond Accuracy: Understanding Visual Encoder Capabilities, Failure Modes, and Geographical Generalization in Remote Sensing</h1>
+        <p class="status-pill">Ongoing IEEE JSTARS journal extension of IGARSS 2026. Working title.</p>
+        <p class="affil">University of Peradeniya, Sri Lanka</p>
+        <ul class="btns"><li><a class="btn" href="../igarss/">IGARSS 2026 paper</a></li></ul>
+      </div>
+    </header>
+
+    <section class="band band--short">
+      <div class="wrap overview prose">
+      <h2 id="overview">Overview</h2>
+      <p>This study asks whether conventional segmentation accuracy is enough to describe what modern visual encoders can and cannot do in remote sensing. Encoders with similar accuracy may still differ in how well they trace object boundaries, preserve geometry, withstand perturbations and transfer to new regions. The aim is to understand which architectural and representational properties explain those differences.</p>
+
+      <h2 id="igarss">Relation to the IGARSS 2026 paper</h2>
+      <p>The <a href="../igarss/">conference paper</a> compared twelve visual state-space encoders, with convolutional and Transformer references, under one decoder and one training protocol on LoveDA and ISPRS Potsdam. It found modest gains from scaling within a family, strongly asymmetric transfer between urban and rural scenes, and a large accuracy gap at class boundaries. The journal extension keeps the controlled-comparison approach and broadens it to more encoder families, to geographical generalization, and to analysis of the representations themselves.</p>
+
+      <h2 id="questions">Research questions</h2>
+      <p>The principal question is:</p>
+      <blockquote><p>Which architectural and representational properties determine the ability of visual encoders to produce accurate, geometrically reliable, computationally efficient and geographically transferable remote-sensing predictions?</p></blockquote>
+      <ul>
+        <li>Do encoders with similar segmentation accuracy differ in boundary quality, geometric fidelity and robustness?</li>
+        <li>How do convolutional, Transformer, visual state-space and hybrid encoders differ in geographical generalization?</li>
+        <li>What failure mechanisms explain where and why encoders break down?</li>
+        <li>Can properties of an encoder's representations indicate how reliable its predictions will be?</li>
+      </ul>
+
+      <h2 id="investigation">Current investigation</h2>
+      <p>Semantic segmentation is the primary task. Experiments use LoveDA and a second, geographically diverse remote sensing dataset, and compare convolutional, Transformer, visual state-space and hybrid encoders under a controlled protocol; pretrained foundation models may be evaluated as a separate comparison track. The analysis goes beyond overall accuracy to boundary and interior regions, geometric fidelity, robustness and computational cost.</p>
+      <div class="callout callout--honest"><p>The study is in progress and no results are reported here. The encoder list and the second dataset will be named when the work is released.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- site-footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><span class="f-name">Dineth Tharuka Perera</span><br>Department of Electrical and Electronic Engineering, University of Peradeniya</p>
+      <p>&copy; 2026 Dineth Tharuka Perera<br>Last updated December 2026</p>
+    </div>
+  </footer>
+  <!-- /site-footer -->
+</body>
+</html>

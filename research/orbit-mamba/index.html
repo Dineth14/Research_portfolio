@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ORBIT-Mamba: Training-Only Boundary Supervision for Binary Change Detection in Remote Sensing Images</title>
+  <meta name="description" content="Overview of ORBIT-Mamba, a binary change detection manuscript under review at IEEE Transactions on Geoscience and Remote Sensing.">
+  <link rel="canonical" href="https://dineth14.github.io/Research_portfolio/research/orbit-mamba/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ORBIT-Mamba: Training-Only Boundary Supervision for Binary Change Detection in Remote Sensing Images">
+  <meta property="og:description" content="Overview of ORBIT-Mamba, a binary change detection manuscript under review at IEEE Transactions on Geoscience and Remote Sensing.">
+  <meta property="og:url" content="https://dineth14.github.io/Research_portfolio/research/orbit-mamba/">
+  <meta property="og:image" content="https://dineth14.github.io/Research_portfolio/assets/og/home.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Noto+Sans:ital,wght@0,400;0,600;1,400&display=swap">
+  <link rel="stylesheet" href="../../css/site.css">
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <!-- site-header -->
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-name" href="../../">Dineth <span class="mid">Tharuka </span>Perera</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../../">Home</a></li>
+          <li><a href="../../#publications">Publications</a></li>
+          <li><a href="../../#research">Research</a></li>
+          <li><a href="../../Documents/Dineth_Research_CV.pdf">CV</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <!-- /site-header -->
+
+  <main id="main">
+    <header class="page-hero page-hero--short">
+      <div class="wrap">
+        <p class="crumbs"><a href="../../">Home</a> / <a href="../../#publications">Publications</a> / ORBIT-Mamba</p>
+        <p class="label">IEEE TGRS</p>
+        <h1 class="ptitle ptitle--solo">ORBIT-Mamba: Training-Only Boundary Supervision for Binary Change Detection in Remote Sensing Images</h1>
+        <p class="status-pill">Manuscript under review at <em>IEEE Transactions on Geoscience and Remote Sensing</em></p>
+        <p class="affil">University of Peradeniya, Sri Lanka</p>
+        
+      </div>
+    </header>
+
+    <section class="band band--short">
+      <div class="wrap overview prose">
+      <h2 id="overview">Overview</h2>
+      <p>Change detection in remote sensing has to find where change occurred and also preserve the shape of what changed. Region-overlap metrics such as F1 and IoU are dominated by interior pixels and say little about errors at object boundaries, although change maps are routinely used to draw outlines, count structures and measure area.</p>
+      <p>ORBIT-Mamba investigates objective-specific bi-temporal representations for region recognition and boundary delineation. Region and boundary learning receive separately configurable temporal evidence from a shared encoder, and boundary supervision shapes that encoder during training only: the boundary branch is removed at inference, so the deployed model carries no extra cost.</p>
+
+      <h2 id="related">Relation to published work</h2>
+      <p>The work follows <a href="../mambarefine-cd/">MambaRefine-CD</a> (MERCon 2026), which separates temporal evidence into region and boundary streams and applies a bounded boundary correction at inference, and our <a href="../visual-encoders/igarss/">IGARSS 2026 benchmark</a>, which found boundary delineation to be the dominant failure mode under distribution shift.</p>
+
+      <h2 id="status">Status</h2>
+      <p>The manuscript is under review. The paper, author list, results and code will be linked here after the review concludes.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- site-footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><span class="f-name">Dineth Tharuka Perera</span><br>Department of Electrical and Electronic Engineering, University of Peradeniya</p>
+      <p>&copy; 2026 Dineth Tharuka Perera<br>Last updated December 2026</p>
+    </div>
+  </footer>
+  <!-- /site-footer -->
+</body>
+</html>

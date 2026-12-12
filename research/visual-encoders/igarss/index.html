@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Controlled Benchmark of Visual State-Space Backbones with Domain-Shift and Boundary Analysis for Remote-Sensing Segmentation</title>
+  <meta name="description" content="IGARSS 2026. VMamba, MambaVision and Spatial-Mamba encoders compared on LoveDA and ISPRS Potsdam with everything but the encoder held fixed: accuracy, efficiency, urban–rural domain shift and boundary errors.">
+  <link rel="canonical" href="https://dineth14.github.io/Research_portfolio/research/visual-encoders/igarss/">
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="A Controlled Benchmark of Visual State-Space Backbones (IGARSS 2026)">
+  <meta property="og:description" content="Only the encoder varies: accuracy, efficiency, domain shift and boundary analysis for visual SSMs in remote-sensing segmentation.">
+  <meta property="og:url" content="https://dineth14.github.io/Research_portfolio/research/visual-encoders/igarss/">
+  <meta property="og:image" content="https://dineth14.github.io/Research_portfolio/assets/og/ssm-benchmark.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="citation_title" content="A Controlled Benchmark of Visual State-Space Backbones with Domain-Shift and Boundary Analysis for Remote-Sensing Segmentation">
+  <meta name="citation_author" content="Wasalathilaka, Nichula">
+  <meta name="citation_author" content="Perera, Dineth">
+  <meta name="citation_author" content="Samarakoon, Oshadha">
+  <meta name="citation_author" content="Wijenayake, Buddhi">
+  <meta name="citation_author" content="Godaliyadda, Roshan">
+  <meta name="citation_author" content="Herath, Vijitha">
+  <meta name="citation_author" content="Ekanayake, Parakrama">
+  <meta name="citation_conference_title" content="IGARSS 2026 - 2026 IEEE International Geoscience and Remote Sensing Symposium">
+  <meta name="citation_publication_date" content="2026/08">
+  <meta name="citation_firstpage" content="6155">
+  <meta name="citation_lastpage" content="6159">
+  <meta name="citation_doi" content="10.1109/IGARSS60577.2026.11730911">
+  <meta name="citation_arxiv_id" content="2604.18721">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Noto+Sans:ital,wght@0,400;0,600;1,400&display=swap">
+  <link rel="stylesheet" href="../../../css/site.css">
+  <script>document.documentElement.className = 'js';</script>
+  <script src="../../../js/site.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "A Controlled Benchmark of Visual State-Space Backbones with Domain-Shift and Boundary Analysis for Remote-Sensing Segmentation",
+    "author": [
+      {"@type": "Person", "name": "Nichula Wasalathilaka"},
+      {"@type": "Person", "name": "Dineth Perera", "url": "https://dineth14.github.io/Research_portfolio/"},
+      {"@type": "Person", "name": "Oshadha Samarakoon"},
+      {"@type": "Person", "name": "Buddhi Wijenayake"},
+      {"@type": "Person", "name": "Roshan Godaliyadda"},
+      {"@type": "Person", "name": "Vijitha Herath"},
+      {"@type": "Person", "name": "Parakrama Ekanayake"}
+    ],
+    "datePublished": "2026-08",
+    "isPartOf": {"@type": "PublicationEvent", "name": "IGARSS 2026 - 2026 IEEE International Geoscience and Remote Sensing Symposium", "location": "Washington, DC, USA"},
+    "publisher": {"@type": "Organization", "name": "IEEE"},
+    "pagination": "6155-6159",
+    "sameAs": ["https://doi.org/10.1109/igarss60577.2026.11730911", "https://arxiv.org/abs/2604.18721"],
+    "image": "https://dineth14.github.io/Research_portfolio/assets/img/ssm-benchmark/pipeline-2400.webp"
+  }
+  </script>
+</head>
+
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <!-- site-header -->
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-name" href="../../../">Dineth <span class="mid">Tharuka </span>Perera</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../../../">Home</a></li>
+          <li><a href="../../../#publications">Publications</a></li>
+          <li><a href="../../../#research">Research</a></li>
+          <li><a href="../../../Documents/Dineth_Research_CV.pdf">CV</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <!-- /site-header -->
+
+  <main id="main">
+    <header class="page-hero">
+      <div class="wrap">
+        <p class="crumbs"><a href="../../../">Home</a> / <a href="../../../#publications">Publications</a> / IGARSS 2026 benchmark</p>
+        <p class="label">IGARSS 2026</p>
+        <h1 class="ptitle ptitle--solo">A Controlled Benchmark of Visual State-Space Backbones with Domain-Shift and Boundary Analysis for Remote-Sensing Segmentation</h1>
+        <p class="authors"><span>Nichula Wasalathilaka</span> <span><strong>Dineth Perera</strong></span> <span>Oshadha Samarakoon</span> <span>Buddhi Wijenayake</span> <span>Roshan Godaliyadda</span> <span>Vijitha Herath</span> <span>Parakrama Ekanayake</span></p>
+        <p class="affil">University of Peradeniya, Sri Lanka</p>
+        <p class="venue">IGARSS 2026, IEEE International Geoscience and Remote Sensing Symposium, pp. 6155–6159</p>
+        <ul class="btns">
+          <li><a class="btn btn--dark" href="https://doi.org/10.1109/igarss60577.2026.11730911"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg>Paper</a></li>
+          <li><a class="btn" href="https://arxiv.org/abs/2604.18721"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg>arXiv</a></li>
+          <li><a class="btn" href="https://github.com/Dineth14/Mamba-Segmentation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4"/></svg>Code</a></li>
+          <li><a class="btn" href="https://huggingface.co/dineth18/Mamba-Segmentation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5v9L12 21l9-4.5v-9z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg>Checkpoints</a></li>
+          <li><a class="btn" href="#citation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7H5v6h4v-2M19 7h-4v6h4v-2M9 13c0 2-1 3-3 4M19 13c0 2-1 3-3 4"/></svg>BibTeX</a></li>
+        </ul>
+        <figure class="media">
+          <div class="media-frame"><button class="zoom" type="button" data-full="../../../assets/img/ssm-benchmark/pipeline-2400.webp"><img src="../../../assets/img/ssm-benchmark/pipeline-2400.webp" srcset="../../../assets/img/ssm-benchmark/pipeline-1200.webp 1200w, ../../../assets/img/ssm-benchmark/pipeline-2400.webp 2400w" sizes="(max-width: 1150px) 100vw, 1100px" width="2400" height="772" alt="Benchmark pipeline. A LoveDA RGB image enters three interchangeable encoders drawn as parallel rows: Spatial-Mamba blocks, MambaVision blocks with convolutional early stages and mixer-plus-attention later stages, and VMamba VSS blocks. Each produces features at 1/4, 1/8, 1/16 and 1/32 resolution, which feed the same U-Net-style decoder that outputs a seven-class segmentation map."></button></div>
+          <figcaption><b>Figure 1 from the paper.</b> Every encoder exposes the same four-stage feature pyramid (strides 4 to 32) to the same lightweight U-Net decoder, under one training and evaluation protocol. <a href="https://github.com/Dineth14/Mamba-Segmentation/blob/main/IGARSS%202026/Architecture.png">Full-resolution figure</a>.</figcaption>
+        </figure>
+      </div>
+    </header>
+
+    <section class="band band--tight" aria-label="Headline findings">
+      <div class="wrap">
+        <div class="stats">
+          <div class="stat"><p class="num">12</p><p class="lbl">visual SSM encoders from three families</p><p class="ctx">VMamba, MambaVision and Spatial-Mamba, one fixed decoder</p></div>
+          <div class="stat"><p class="num">55.66<small>%</small></p><p class="lbl">best LoveDA mIoU, VMamba-Small</p><p class="ctx">49.1M parameters; MambaVision-L reaches 55.25 with 236.6M</p></div>
+          <div class="stat"><p class="num">41.74<small>/ 54.62</small></p><p class="lbl">urban→rural against rural→urban mIoU</p><p class="ctx">MambaVision-L2; R→U is higher for every encoder</p></div>
+          <div class="stat"><p class="num">~30<small>points</small></p><p class="lbl">mIoU gap, interior against boundary pixels</p><p class="ctx">LoveDA, stronger encoders (Table IV)</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="abstract">
+      <div class="wrap">
+        <div class="head"><p class="label">Overview</p><h2 id="abstract">Abstract</h2></div>
+        <div class="measure prose abstract"><p>Visual state-space models (SSMs) are increasingly promoted as efficient alternatives to Vision Transformers, yet their practical advantages remain unclear under fair comparison because existing studies rarely isolate encoder effects from decoder and training choices. We present a strictly controlled benchmark of representative visual SSM families, including VMamba, MambaVision, and Spatial-Mamba, for remote-sensing semantic segmentation, in which only the encoder varies across experiments. Evaluated on LoveDA and ISPRS Potsdam under a unified 4-stage feature interface and a fixed lightweight decoder, the benchmark reveals three main findings, intra-family scaling yields only modest gains, cross-domain generalization is strongly asymmetric, and boundary delineation is the dominant failure mode under distribution shift. Although visual SSMs achieve favorable accuracy-efficiency trade-offs relative to the controlled CNN and Transformer baselines considered here, the results suggest that future improvements are more likely to come from robustness-oriented design and boundary-aware decoding than from encoder scaling alone. By isolating encoder behavior under a unified and reproducible protocol, this study establishes a practical reference benchmark for the design and evaluation of future Mamba-based segmentation backbones.</p></div>
+      </div>
+    </section>
+
+    <section class="band band--muted" aria-labelledby="protocol">
+      <div class="wrap">
+        <div class="head"><p class="label">Protocol</p><h2 id="protocol">A fixed pipeline around interchangeable encoders</h2><p class="lead">Only the encoder changes between experiments. The rest of the pipeline is held fixed.</p></div>
+        <div class="facts">
+          <div class="panel-card"><h3>Decoder and interface</h3><p>Every encoder exposes features at strides 4, 8, 16 and 32. Where native strides differ, 1×1 projections match resolution, and channels are normalized to 64, 128, 256 and 512. All features go to the same lightweight U-Net-style decoder.</p></div>
+          <div class="panel-card"><h3>Training</h3><p>512×512 RGB patches with ImageNet normalization; flips, 90° rotations, colour jitter and Gaussian blur; 50k iterations of AdamW (learning rates 6×10⁻⁵ for the encoder and 3×10⁻⁴ for the decoder, weight decay 0.05, poly decay with p = 0.9) at batch size 4; every encoder initialized from ImageNet-1K weights.</p></div>
+          <div class="panel-card"><h3>Loss</h3><p>Lovász-Softmax plus focal loss, plus a boundary term weighted 0.5 that penalizes errors within 2 pixels of class edges.</p></div>
+          <div class="panel-card"><h3>Data</h3><p>LoveDA (0.3 m, 7 classes; official splits, Urban 1,156 / 321 and Rural 1,366 / 410 train / val) is evaluated all-to-all and source-only across domains, Urban→Rural and Rural→Urban, with no adaptation. ISPRS Potsdam (5 cm, 6 classes) uses 24 training and 14 validation tiles.</p></div>
+          <div class="panel-card"><h3>Efficiency</h3><p>Parameters, GFLOPs, peak memory and throughput are measured on one NVIDIA Quadro GV100 at 512×512, batch size 4, FP32, over 300 iterations after 50 warm-up iterations.</p></div>
+        </div>
+        <div class="callout measure" style="margin-top:22px"><p>The CNN and Transformer references are the encoders of DeepLabv3-style and UNetFormer-style models placed into the same fixed decoder. They show how those encoders behave under this protocol; they are not reproductions of the original end-to-end architectures.</p></div>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="results-h">
+      <div class="wrap">
+        <div class="head"><p class="label">Results</p><h2 id="results-h">Accuracy against cost for every encoder</h2><p class="lead">Every point is one encoder in Table I. Choose an accuracy measure and a cost measure, and hover or tab through the points for exact values. Lines join the sizes of one family in increasing order.</p></div>
+        <div class="chart-card"><div data-scatter="table-1">
+        <div class="controls chart-controls">
+          <label class="inline">Accuracy <select data-role="y">
+            <option value="loveda">LoveDA mIoU, all → all (%)</option>
+            <option value="ur">LoveDA mIoU, urban → rural (%)</option>
+            <option value="ru">LoveDA mIoU, rural → urban (%)</option>
+            <option value="potsdam">Potsdam mIoU (%)</option>
+          </select></label>
+          <label class="inline">Cost <select data-role="x">
+            <option value="fps">Throughput (images/s, higher is cheaper)</option>
+            <option value="params">Parameters (M)</option>
+            <option value="flops">GFLOPs</option>
+            <option value="mem">Peak GPU memory (GB)</option>
+          </select></label>
+        </div>
+        <ul class="chart-legend chart-controls" aria-label="Encoder families">
+          <li><svg viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="2" width="10" height="10" fill="#f47230"/></svg>VMamba</li>
+          <li><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="#257de0"/></svg>MambaVision</li>
+          <li><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1L13 12H1Z" fill="#00b894"/></svg>Spatial-Mamba</li>
+          <li><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1L13 7L7 13L1 7Z" fill="#fff" stroke="#636970" stroke-width="2"/></svg>CNN and Transformer encoders</li>
+        </ul>
+        <div class="chart"></div>
+        <p class="chart-summary chart-controls">Point labels give model size: T tiny, S small, B base, L large; T2 and L2 are MambaVision's second tiny and large variants.</p>
+      </div></div>
+        <figure class="table-card table-card--wide"><figcaption class="table-cap"><b>Table I.</b> Controlled benchmark on LoveDA and ISPRS Potsdam. U→R and R→U are source-only cross-domain mIoU (%). Bold marks the best accuracy in each column. Throughput: 512×512, batch 4, FP32 on a Quadro GV100.</figcaption><div class="table-scroll"><table id="table-1">
+          <thead>
+            <tr><th></th><th colspan="4">Cost</th><th colspan="5">LoveDA</th><th colspan="3">Potsdam</th></tr>
+            <tr><th data-key="name">Encoder</th><th data-key="params">Params (M)</th><th data-key="flops">GFLOPs</th><th data-key="mem">Mem (GB)</th><th data-key="fps">Img/s</th><th data-key="loveda">mIoU</th><th data-key="loveda_oa">OA</th><th data-key="loveda_f1">F1</th><th data-key="ur">U→R</th><th data-key="ru">R→U</th><th data-key="potsdam">mIoU</th><th data-key="potsdam_oa">OA</th><th data-key="potsdam_f1">F1</th></tr>
+          </thead>
+          <tbody>
+            <tr data-family="cnn" data-label="CNN (DeepLabv3-style)"><td>DeepLabv3-style CNN encoder</td><td>36.0</td><td>105.3</td><td>0.40</td><td>18.52</td><td>43.01</td><td>59.14</td><td>64.20</td><td>30.36</td><td>39.98</td><td>75.09</td><td>89.06</td><td>84.44</td></tr>
+            <tr data-family="transformer" data-label="Transformer (UNetFormer-style)"><td>UNetFormer-style Transformer encoder</td><td>16.2</td><td>48.9</td><td>0.18</td><td>40.60</td><td>48.61</td><td>65.04</td><td>63.99</td><td>34.56</td><td>44.84</td><td>74.99</td><td>89.12</td><td>84.46</td></tr>
+          </tbody>
+          <tbody>
+            <tr class="sep" data-family="vmamba" data-short="T"><td>VMamba-Tiny</td><td>27.6</td><td>26.1</td><td>0.41</td><td>18.44</td><td>55.19</td><td>72.15</td><td>70.30</td><td>35.42</td><td>53.19</td><td>77.06</td><td>90.16</td><td>86.06</td></tr>
+            <tr data-family="vmamba" data-short="S"><td>VMamba-Small</td><td>49.1</td><td>42.5</td><td>0.49</td><td>10.50</td><td class="best">55.66</td><td class="best">73.49</td><td class="best">70.69</td><td>40.62</td><td>53.52</td><td class="best">77.59</td><td>90.43</td><td class="best">86.46</td></tr>
+            <tr data-family="vmamba" data-short="B"><td>VMamba-Base</td><td>81.7</td><td>67.3</td><td>0.70</td><td>7.77</td><td>55.61</td><td>72.89</td><td>70.54</td><td>35.82</td><td class="best">55.50</td><td>77.43</td><td class="best">90.61</td><td>86.19</td></tr>
+          </tbody>
+          <tbody>
+            <tr class="sep" data-family="mambavision" data-short="T"><td>MambaVision-T</td><td>36.8</td><td>44.9</td><td>0.19</td><td>40.83</td><td>54.39</td><td>71.00</td><td>69.88</td><td>38.12</td><td>53.89</td><td>76.59</td><td>90.01</td><td>85.65</td></tr>
+            <tr data-family="mambavision" data-short="T2"><td>MambaVision-T2</td><td>40.1</td><td>50.7</td><td>0.21</td><td>34.87</td><td>54.93</td><td>72.24</td><td>69.97</td><td>38.17</td><td>51.02</td><td>76.65</td><td>90.00</td><td>85.72</td></tr>
+            <tr data-family="mambavision" data-short="S"><td>MambaVision-S</td><td>55.6</td><td>65.6</td><td>0.27</td><td>30.19</td><td>53.71</td><td>71.19</td><td>69.07</td><td>39.47</td><td>53.46</td><td>76.77</td><td>90.13</td><td>85.77</td></tr>
+            <tr data-family="mambavision" data-short="B"><td>MambaVision-B</td><td>104.2</td><td>123.8</td><td>0.45</td><td>17.72</td><td>55.17</td><td>72.42</td><td>70.43</td><td>40.24</td><td>51.96</td><td>77.08</td><td>90.27</td><td>86.03</td></tr>
+            <tr data-family="mambavision" data-short="L"><td>MambaVision-L</td><td>236.6</td><td>273.6</td><td>0.97</td><td>8.64</td><td>55.25</td><td>72.79</td><td>70.39</td><td>38.53</td><td>54.01</td><td>77.07</td><td>90.30</td><td>85.98</td></tr>
+            <tr data-family="mambavision" data-short="L2"><td>MambaVision-L2</td><td>250.2</td><td>297.5</td><td>1.03</td><td>7.83</td><td>54.97</td><td>71.54</td><td>70.17</td><td class="best">41.74</td><td>54.62</td><td>76.89</td><td>90.18</td><td>85.85</td></tr>
+          </tbody>
+          <tbody>
+            <tr class="sep" data-family="spatialmamba" data-short="T"><td>Spatial-Mamba-T</td><td>30.7</td><td>33.3</td><td>0.21</td><td>25.76</td><td>45.56</td><td>65.31</td><td>61.85</td><td>33.10</td><td>45.30</td><td>68.23</td><td>84.78</td><td>79.46</td></tr>
+            <tr data-family="spatialmamba" data-short="S"><td>Spatial-Mamba-S</td><td>47.1</td><td>46.7</td><td>0.27</td><td>17.64</td><td>46.54</td><td>65.57</td><td>62.88</td><td>29.72</td><td>43.71</td><td>69.21</td><td>85.48</td><td>80.18</td></tr>
+            <tr data-family="spatialmamba" data-short="B"><td>Spatial-Mamba-B</td><td>100.5</td><td>92.3</td><td>0.52</td><td>10.97</td><td>48.03</td><td>66.35</td><td>64.19</td><td>35.23</td><td>46.55</td><td>70.00</td><td>85.92</td><td>80.81</td></tr>
+          </tbody>
+        </table></div></figure>
+        <h3 class="subhead measure">Three findings</h3>
+        <ol class="findings">
+          <li class="panel-card"><h3>Scaling within a family gives modest gains</h3><p>Going from VMamba-Tiny to VMamba-Base changes LoveDA mIoU from 55.19 to 55.61. MambaVision-L, with 236.6M parameters, reaches 55.25, below VMamba-Small's 55.66 at 49.1M. With the decoder held fixed, a larger encoder buys little. The three-seed standard deviations of LoveDA mIoU for the strongest model in each family are 0.23 (VMamba-Small), 0.18 (MambaVision-L) and 0.26 (Spatial-Mamba-B). Spatial-Mamba trails the other two families on LoveDA (45.56 to 48.03 mIoU) under this protocol.</p></li>
+          <li class="panel-card"><h3 id="domain-shift">Transfer between urban and rural scenes is asymmetric</h3><p>For every encoder in Table I, training on rural scenes and testing on urban ones (R→U) scores higher than the reverse (U→R). The gap is large: VMamba-Small drops to 40.62 mIoU going urban to rural but keeps 53.52 going rural to urban, and MambaVision-L2, the best U→R model at 41.74, scores 54.62 R→U. The paper's interpretation is that rural scenes are more varied in appearance and so encourage more transferable features, while urban-trained models fit regular geometry and sharp edges that rural imagery does not share. The chart above can show either direction.</p></li>
+          <li class="panel-card"><h3 id="boundary-h">Errors concentrate at boundaries</h3><p>Splitting LoveDA pixels into a 2-pixel band around class edges and the interior shows where the error is. For the stronger encoders, boundary mIoU is around 27 to 30 while interior mIoU is around 57 to 59, a gap of roughly 30 points. Spatial-Mamba variants are weaker on both, in line with their lower overall mIoU. The paper concludes that decoder-side boundary refinement and stronger multi-scale fusion are more promising than further encoder scaling.</p></li>
+        </ol>
+        <figure class="table-card"><figcaption class="table-cap"><b>Table IV.</b> Diagnostic analysis on LoveDA (mIoU, %). Boundary and interior use a 2-pixel dilation of Sobel edges. Structural classes are building and road; natural classes are forest, agriculture and water.</figcaption><div class="table-scroll"><table id="table-4">
+          <thead>
+            <tr><th data-key="name">Encoder</th><th data-key="boundary">Boundary</th><th data-key="interior">Interior</th><th data-key="delta">Gap</th><th data-key="ru_struct">R→U structural</th><th data-key="ru_nat">R→U natural</th><th data-key="ur_struct">U→R structural</th><th data-key="ur_nat">U→R natural</th></tr>
+          </thead>
+          <tbody>
+            <tr data-family="vmamba"><td>VMamba-Tiny</td><td>29.0</td><td>58.5</td><td>29.5</td><td>55.9</td><td>57.7</td><td>41.4</td><td>34.2</td></tr>
+            <tr data-family="vmamba"><td>VMamba-Small</td><td>28.2</td><td>59.1</td><td>30.8</td><td>56.0</td><td>58.2</td><td>42.3</td><td>46.2</td></tr>
+            <tr data-family="vmamba"><td>VMamba-Base</td><td>29.4</td><td>58.9</td><td>29.5</td><td>58.1</td><td>63.0</td><td>46.4</td><td>40.9</td></tr>
+            <tr class="sep" data-family="mambavision"><td>MambaVision-T</td><td>29.5</td><td>57.6</td><td>28.0</td><td>56.8</td><td>55.0</td><td>39.3</td><td>41.1</td></tr>
+            <tr data-family="mambavision"><td>MambaVision-S</td><td>27.0</td><td>57.0</td><td>30.0</td><td>55.7</td><td>60.5</td><td>39.2</td><td>47.1</td></tr>
+            <tr data-family="mambavision"><td>MambaVision-B</td><td>29.0</td><td>58.4</td><td>29.4</td><td>57.0</td><td>54.9</td><td>44.5</td><td>42.7</td></tr>
+            <tr class="sep" data-family="spatialmamba"><td>Spatial-Mamba-T</td><td>17.9</td><td>28.4</td><td>10.5</td><td>44.9</td><td>50.4</td><td>31.4</td><td>35.3</td></tr>
+            <tr data-family="spatialmamba"><td>Spatial-Mamba-S</td><td>19.4</td><td>33.9</td><td>14.5</td><td>42.9</td><td>48.0</td><td>30.8</td><td>29.6</td></tr>
+            <tr data-family="spatialmamba"><td>Spatial-Mamba-B</td><td>26.6</td><td>50.8</td><td>24.2</td><td>43.9</td><td>49.5</td><td>29.9</td><td>32.0</td></tr>
+          </tbody>
+        </table></div></figure>
+        <div class="finding"><h3>Per-class behaviour</h3><p>Some classes stay hard whichever encoder is used: barren land on LoveDA, owing to texture ambiguity, and clutter/background on Potsdam.</p></div>
+        <figure class="table-card"><figcaption class="table-cap"><b>Table II.</b> Per-class IoU (%) on LoveDA, all → all, for the strongest model in each family.</figcaption><div class="table-scroll"><table>
+          <thead><tr><th>Encoder</th><th>Building</th><th>Road</th><th>Water</th><th>Barren</th><th>Forest</th><th>Agriculture</th><th>Background</th></tr></thead>
+          <tbody>
+            <tr><td>VMamba-Small</td><td>64.93</td><td>57.15</td><td class="best">73.05</td><td class="best">35.06</td><td>41.70</td><td>61.15</td><td class="best">56.61</td></tr>
+            <tr><td>MambaVision-L</td><td class="best">65.66</td><td class="best">57.18</td><td>71.04</td><td>34.85</td><td class="best">42.22</td><td class="best">61.33</td><td>54.47</td></tr>
+            <tr><td>Spatial-Mamba-B</td><td>57.54</td><td>54.08</td><td>59.72</td><td>29.67</td><td>36.02</td><td>48.79</td><td>50.41</td></tr>
+          </tbody>
+        </table></div></figure>
+        <figure class="table-card"><figcaption class="table-cap"><b>Table III.</b> Per-class IoU (%) on ISPRS Potsdam.</figcaption><div class="table-scroll"><table>
+          <thead><tr><th>Encoder</th><th>Impervious surface</th><th>Building</th><th>Low vegetation</th><th>Tree</th><th>Car</th><th>Clutter</th></tr></thead>
+          <tbody>
+            <tr><td>VMamba-Small</td><td class="best">85.33</td><td>93.18</td><td class="best">76.74</td><td class="best">78.19</td><td class="best">85.98</td><td class="best">46.15</td></tr>
+            <tr><td>MambaVision-B</td><td>84.98</td><td class="best">93.57</td><td>76.29</td><td>77.54</td><td>85.93</td><td>44.15</td></tr>
+            <tr><td>Spatial-Mamba-B</td><td>78.72</td><td>88.58</td><td>69.99</td><td>68.51</td><td>81.28</td><td>32.90</td></tr>
+          </tbody>
+        </table></div></figure>
+      </div>
+    </section>
+
+    <section class="band band--muted" aria-labelledby="qual-h">
+      <div class="wrap">
+        <div class="head"><p class="label">Qualitative results</p><h2 id="qual-h">Twelve encoders on the same Potsdam crops</h2><p class="lead">These are the released predictions of all twelve SSM encoders on six random 512×512 crops from the Potsdam validation tiles. Pick a crop and an encoder, then fade the label maps to compare them with the image.</p></div>
+        <div class="demo"><div class="viewer" data-seg-viewer data-base="../../../assets/img/ssm-benchmark/potsdam/">
+        <div class="controls">
+          <fieldset>
+            <legend>Validation crop (source tile)</legend>
+            <div class="chips">
+              <label><input type="radio" name="seg-sample" value="sample_03_3_12" checked><span>03_3_12</span></label>
+              <label><input type="radio" name="seg-sample" value="sample_04_3_11"><span>04_3_11</span></label>
+              <label><input type="radio" name="seg-sample" value="sample_05_6_15"><span>05_6_15</span></label>
+              <label><input type="radio" name="seg-sample" value="sample_06_5_11"><span>06_5_11</span></label>
+              <label><input type="radio" name="seg-sample" value="sample_09_2_10"><span>09_2_10</span></label>
+              <label><input type="radio" name="seg-sample" value="sample_10_7_7"><span>10_7_7</span></label>
+            </div>
+          </fieldset>
+          <label class="inline">Encoder <select>
+            <option value="vmamba-tiny">VMamba-Tiny</option>
+            <option value="vmamba-small" selected>VMamba-Small</option>
+            <option value="vmamba-base">VMamba-Base</option>
+            <option value="mambavision-tiny">MambaVision-T</option>
+            <option value="mambavision-tiny2">MambaVision-T2</option>
+            <option value="mambavision-small">MambaVision-S</option>
+            <option value="mambavision-base">MambaVision-B</option>
+            <option value="mambavision-large">MambaVision-L</option>
+            <option value="mambavision-large2">MambaVision-L2</option>
+            <option value="spatialmamba-tiny">Spatial-Mamba-T</option>
+            <option value="spatialmamba-small">Spatial-Mamba-S</option>
+            <option value="spatialmamba-base">Spatial-Mamba-B</option>
+          </select></label>
+        </div>
+        <div class="panels panels--3">
+          <figure class="panel">
+            <div class="frame"><img data-role="image" src="../../../assets/img/ssm-benchmark/potsdam/sample_03_3_12/image.webp" width="512" height="512" alt="Potsdam aerial image tile"></div>
+            <figcaption>Image</figcaption>
+          </figure>
+          <figure class="panel">
+            <div class="frame"><img data-role="image" src="../../../assets/img/ssm-benchmark/potsdam/sample_03_3_12/image.webp" width="512" height="512" alt=""><img class="overlay mask" data-role="gt" src="../../../assets/img/ssm-benchmark/potsdam/sample_03_3_12/gt.webp" width="512" height="512" alt=""></div>
+            <figcaption>Ground truth</figcaption>
+          </figure>
+          <figure class="panel">
+            <div class="frame"><img data-role="image" src="../../../assets/img/ssm-benchmark/potsdam/sample_03_3_12/image.webp" width="512" height="512" alt=""><img class="overlay mask" data-role="pred" src="../../../assets/img/ssm-benchmark/potsdam/sample_03_3_12/vmamba-small.webp" width="512" height="512" alt=""></div>
+            <figcaption data-role="pred-cap">VMamba-Small prediction</figcaption>
+          </figure>
+        </div>
+        <label class="range-row">Label opacity <input type="range" min="0" max="100" value="100" data-role="opacity"></label>
+        <ul class="legend" aria-label="Potsdam class colours">
+          <li><span class="swatch" style="background:#ffffff"></span>Impervious surface</li>
+          <li><span class="swatch" style="background:#0000ff"></span>Building</li>
+          <li><span class="swatch" style="background:#00ffff"></span>Low vegetation</li>
+          <li><span class="swatch" style="background:#00ff00"></span>Tree</li>
+          <li><span class="swatch" style="background:#ffff00"></span>Car</li>
+          <li><span class="swatch" style="background:#ff0000"></span>Clutter / background</li>
+        </ul>
+        </div></div>
+        <figure class="figure figure--narrow"><div class="fig-wrap"><button class="zoom" type="button" data-full="../../../assets/img/ssm-benchmark/qualitative-loveda.webp"><img src="../../../assets/img/ssm-benchmark/qualitative-loveda.webp" width="1400" height="1494" loading="lazy" alt="Four LoveDA examples. For each: the image, the ground truth, and predictions from VMamba-S, VMamba-B, MambaVision-L, VMamba-T and Spatial-Mamba-B, each with an error row showing false positives in magenta and false negatives in dark grey."></button></div><figcaption><b>LoveDA examples</b> from the paper's repository: predictions of five encoders, each with its error map beneath (magenta false positives, dark grey false negatives). Most errors trace class boundaries.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="limits-h">
+      <div class="wrap measure">
+        <div class="head"><p class="label">Caveats</p><h2 id="limits-h">Scope and limitations</h2></div>
+        <div class="callout callout--honest"><ul class="plain"><li>Holding the decoder, losses and schedule fixed removes several confounders, but not all of them: one shared configuration may suit some encoders better than others.</li>
+        <li>Results describe encoder behaviour with one lightweight decoder; other decoders may change the ranking.</li>
+        <li>The CNN and Transformer references are single encoders. Broader baselines such as SegFormer and Swin-UNet are not included.</li>
+        <li>Repeated seeds were run only for the strongest model in each family. All encoders start from ImageNet-1K weights, and throughput was measured on one GPU type.</li></ul></div>
+        <div class="callout" style="margin-top:16px"><h3>Continued research: IEEE JSTARS journal extension</h3><p>The benchmark is being extended into an ongoing IEEE JSTARS journal paper. <a href="../jstars-extension/">Read the overview of the extension</a>.</p></div>
+      </div>
+    </section>
+
+    <section class="band band--muted" aria-labelledby="citation">
+      <div class="wrap">
+        <div class="head"><p class="label">Citation</p><h2 id="citation">BibTeX</h2></div>
+        <div class="code-card"><div class="bar"><i></i><i></i><i></i><span class="ttl">bibtex</span></div><pre id="bib">@inproceedings{wasalathilaka2026controlled,
+  author    = {Wasalathilaka, Nichula and Perera, Dineth and Samarakoon, Oshadha and
+               Wijenayake, Buddhi and Godaliyadda, Roshan and Herath, Vijitha and
+               Ekanayake, Parakrama},
+  title     = {A Controlled Benchmark of Visual State-Space Backbones with
+               Domain-Shift and Boundary Analysis for Remote-Sensing Segmentation},
+  booktitle = {IGARSS 2026 - 2026 IEEE International Geoscience and Remote
+               Sensing Symposium},
+  pages     = {6155--6159},
+  year      = {2026},
+  publisher = {IEEE},
+  doi       = {10.1109/IGARSS60577.2026.11730911}
+}</pre><button class="copy" type="button" data-copy="bib">Copy</button></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- site-footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><span class="f-name">Dineth Tharuka Perera</span><br>Department of Electrical and Electronic Engineering, University of Peradeniya</p>
+      <p>&copy; 2026 Dineth Tharuka Perera<br>Last updated December 2026</p>
+    </div>
+  </footer>
+  <!-- /site-footer -->
+</body>
+</html>

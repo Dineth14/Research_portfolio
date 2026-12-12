@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design-Based Active Auditing for Satellite-Derived Area &amp; Damage Estimation</title>
+  <meta name="description" content="A prospective research direction on statistically reliable estimation of satellite-derived area and damage through limited, well-designed human auditing.">
+  <link rel="canonical" href="https://dineth14.github.io/Research_portfolio/research/active-auditing/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Design-Based Active Auditing for Satellite-Derived Area &amp; Damage Estimation">
+  <meta property="og:description" content="A prospective research direction on statistically reliable estimation of satellite-derived area and damage through limited, well-designed human auditing.">
+  <meta property="og:url" content="https://dineth14.github.io/Research_portfolio/research/active-auditing/">
+  <meta property="og:image" content="https://dineth14.github.io/Research_portfolio/assets/og/home.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Noto+Sans:ital,wght@0,400;0,600;1,400&display=swap">
+  <link rel="stylesheet" href="../../css/site.css">
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <!-- site-header -->
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-name" href="../../">Dineth <span class="mid">Tharuka </span>Perera</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../../">Home</a></li>
+          <li><a href="../../#publications">Publications</a></li>
+          <li><a href="../../#research">Research</a></li>
+          <li><a href="../../Documents/Dineth_Research_CV.pdf">CV</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <!-- /site-header -->
+
+  <main id="main">
+    <header class="page-hero page-hero--short">
+      <div class="wrap">
+        <p class="crumbs"><a href="../../">Home</a> / <a href="../../#research">Ongoing research</a> / Active auditing</p>
+        <p class="label">Prospective direction</p>
+        <h1 class="ptitle ptitle--solo">Design-Based Active Auditing for Satellite-Derived Area &amp; Damage Estimation</h1>
+        <p class="status-pill">Prospective research direction; problem formulation stage</p>
+        <p class="affil">University of Peradeniya, Sri Lanka</p>
+        
+      </div>
+    </header>
+
+    <section class="band band--short">
+      <div class="wrap overview prose">
+      <h2 id="problem">The problem</h2>
+      <p>After a flood, wildfire or earthquake, maps produced by models are quickly turned into numbers: the area flooded, the number of buildings damaged. Counting the pixels of an imperfect map gives a number without an error bar, and its error can be large and one-sided. A limited human audit of sampled locations, checked on the ground or in very-high-resolution imagery, can turn the map into an estimate with valid uncertainty, provided the audit is designed for it.</p>
+      <p>Land-change mapping already has good practice for this: sample by map class, audit, and report a stratified estimate with its standard error (Olofsson et al. 2014). Survey statistics treats the map as an auxiliary variable in model-assisted estimators (Särndal et al. 1992; Breidt and Opsomer 2017). Machine learning has arrived at related ideas as prediction-powered inference (Angelopoulos et al. 2023), which for a simple random sample coincides with the classical difference estimator (Mozer 2026), and as active inference, where the model also guides what to label (Zrnic and Candès 2024).</p>
+      <p>Disaster mapping strains these methods at once. Errors cluster in space, because a model that fails on one roof type or one flooded street fails on all of them. Changes are rare, so a whole damaged area can be missed by both the map and a small sample. And audit sites differ in cost: a site near a road is cheap to check, one across a river is not.</p>
+
+      <h2 id="questions">Questions I would like to study</h2>
+      <ul>
+        <li>How should a model's uncertainty and the cost of reaching each location set the sampling design, without making the estimate fragile when that uncertainty is wrong?</li>
+        <li>How should spatial clustering of errors change the design, for example through spatially balanced or adaptive cluster sampling (Thompson 1990)?</li>
+        <li>What can be guaranteed about rare changes that the map missed entirely, such as omitted damage?</li>
+      </ul>
+      <div class="callout callout--honest"><p>This direction is at the problem formulation stage: there is no method, result, paper or code. Related work is moving quickly, including prediction-powered inference under spatial dependence (Shirota 2026; Salerno et al. 2026; Rizvi et al. 2026), non-uniform sampling (Kluger et al. 2025) and cost-optimal active evaluation (Angelopoulos et al. 2025), and I do not claim that the combination is new. Building-damage data such as xBD (Gupta et al. 2019) would be a natural starting point.</p></div>
+
+      <h2 id="refs">References</h2>
+      <ol class="refs">
+        <li>Angelopoulos, A. N., Bates, S., Fannjiang, C., Jordan, M. I. and Zrnic, T. (2023). Prediction-powered inference. <i>Science</i> 382(6671), 669–674. <a href="https://doi.org/10.1126/science.adi6000">doi:10.1126/science.adi6000</a></li>
+        <li>Angelopoulos, A. N., Eisenstein, J., Berant, J., Agarwal, A. and Fisch, A. (2025). Cost-optimal active AI model evaluation. <a href="https://arxiv.org/abs/2506.07949">arXiv:2506.07949</a></li>
+        <li>Breidt, F. J. and Opsomer, J. D. (2017). Model-assisted survey estimation with modern prediction techniques. <i>Statistical Science</i> 32(2), 190–205. <a href="https://doi.org/10.1214/16-STS589">doi:10.1214/16-STS589</a></li>
+        <li>Gupta, R. et al. (2019). xBD: A dataset for assessing building damage from satellite imagery. <a href="https://arxiv.org/abs/1911.09296">arXiv:1911.09296</a></li>
+        <li>Kluger, D. M., Lu, K., Zrnic, T., Wang, S. and Bates, S. (2025). Prediction-powered inference with imputed covariates and nonuniform sampling. <a href="https://arxiv.org/abs/2501.18577">arXiv:2501.18577</a></li>
+        <li>Mozer, R. (2026). PPI is the difference estimator: recognizing the survey sampling roots of prediction-powered inference. <a href="https://arxiv.org/abs/2603.19160">arXiv:2603.19160</a></li>
+        <li>Olofsson, P., Foody, G. M., Herold, M., Stehman, S. V., Woodcock, C. E. and Wulder, M. A. (2014). Good practices for estimating area and assessing accuracy of land change. <i>Remote Sensing of Environment</i> 148, 42–57. <a href="https://doi.org/10.1016/j.rse.2014.02.015">doi:10.1016/j.rse.2014.02.015</a></li>
+        <li>Rizvi, S. et al. (2026). Prediction-powered inference for time series across space. <a href="https://arxiv.org/abs/2610.08715">arXiv:2610.08715</a></li>
+        <li>Salerno, S., Wu, Z. and McCormick, T. (2026). Spatially robust inference with predicted and missing at random labels. <a href="https://arxiv.org/abs/2603.11368">arXiv:2603.11368</a></li>
+        <li>Särndal, C.-E., Swensson, B. and Wretman, J. (1992). <i>Model Assisted Survey Sampling</i>. Springer.</li>
+        <li>Shirota, S. (2026). Conditional validity of prediction-powered inference for spatially dependent finite populations. <a href="https://arxiv.org/abs/2608.10356">arXiv:2608.10356</a></li>
+        <li>Thompson, S. K. (1990). Adaptive cluster sampling. <i>Journal of the American Statistical Association</i> 85, 1050–1059. <a href="https://doi.org/10.1080/01621459.1990.10474975">doi:10.1080/01621459.1990.10474975</a></li>
+        <li>Zrnic, T. and Candès, E. J. (2024). Active statistical inference. <i>Proceedings of ICML 2024</i>, PMLR 235, 62993–63010. <a href="https://arxiv.org/abs/2403.03208">arXiv:2403.03208</a></li>
+      </ol>
+      </div>
+    </section>
+  </main>
+
+  <!-- site-footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><span class="f-name">Dineth Tharuka Perera</span><br>Department of Electrical and Electronic Engineering, University of Peradeniya</p>
+      <p>&copy; 2026 Dineth Tharuka Perera<br>Last updated December 2026</p>
+    </div>
+  </footer>
+  <!-- /site-footer -->
+</body>
+</html>

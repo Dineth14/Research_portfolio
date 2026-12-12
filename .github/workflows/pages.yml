@@ -1,5 +1,9 @@
 # Deploys the site to GitHub Pages whenever you push to main.
 # One-time setup: GitHub repo > Settings > Pages > Source = "GitHub Actions".
+#
+# Only the allow-listed paths below are published. Anything else in the
+# repository (tools/, images/ sources, notes, other PDFs) is never deployed.
+# To publish a new top-level file or folder, add it to PUBLIC.
 name: Deploy to GitHub Pages
 
 on:
@@ -22,11 +26,21 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      PUBLIC: "index.html 404.html robots.txt sitemap.xml css js assets research projects Documents/Dineth_Research_CV.pdf"
     steps:
       - uses: actions/checkout@v4
+      - name: Assemble public files
+        run: |
+          mkdir _site
+          for p in $PUBLIC; do
+            mkdir -p "_site/$(dirname "$p")"
+            cp -r "$p" "_site/$p"
+          done
+          touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4

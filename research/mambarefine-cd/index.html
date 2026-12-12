@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MambaRefine-CD: MambaVision with Region-Boundary Temporal Refinement</title>
+  <meta name="description" content="MambaRefine-CD (MERCon 2026) separates bi-temporal evidence into region and Sobel-conditioned boundary streams and applies a bounded boundary correction for remote-sensing change detection. Results on DSIFN-CD and WHU-CD, code and checkpoints.">
+  <link rel="canonical" href="https://dineth14.github.io/Research_portfolio/research/mambarefine-cd/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="MambaRefine-CD: MambaVision with Region-Boundary Temporal Refinement">
+  <meta property="og:description" content="Region–boundary temporal refinement for remote-sensing change detection. MERCon 2026.">
+  <meta property="og:url" content="https://dineth14.github.io/Research_portfolio/research/mambarefine-cd/">
+  <meta property="og:image" content="https://dineth14.github.io/Research_portfolio/assets/og/mambarefine-cd.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="citation_title" content="MambaRefine-CD: MambaVision with Region-Boundary Temporal Refinement">
+  <meta name="citation_author" content="Perera, Dineth">
+  <meta name="citation_author" content="Firdous, Thaariq">
+  <meta name="citation_author" content="Samarakoon, Oshadha">
+  <meta name="citation_author" content="Godaliyadda, Roshan">
+  <meta name="citation_author" content="Ekanayake, Parakrama">
+  <meta name="citation_author" content="Herath, Vijitha">
+  <meta name="citation_conference_title" content="2026 Moratuwa Engineering Research Conference (MERCon)">
+  <meta name="citation_publication_date" content="2026/08">
+  <meta name="citation_firstpage" content="646">
+  <meta name="citation_lastpage" content="651">
+  <meta name="citation_doi" content="10.1109/MERCon71835.2026.11691356">
+  <meta name="citation_arxiv_id" content="2607.04403">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Noto+Sans:ital,wght@0,400;0,600;1,400&display=swap">
+  <link rel="stylesheet" href="../../css/site.css">
+  <script>document.documentElement.className = 'js';</script>
+  <script src="../../js/site.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "MambaRefine-CD: MambaVision with Region-Boundary Temporal Refinement",
+    "author": [
+      {"@type": "Person", "name": "Dineth Perera", "url": "https://dineth14.github.io/Research_portfolio/"},
+      {"@type": "Person", "name": "Thaariq Firdous"},
+      {"@type": "Person", "name": "Oshadha Samarakoon"},
+      {"@type": "Person", "name": "Roshan Godaliyadda"},
+      {"@type": "Person", "name": "Parakrama Ekanayake"},
+      {"@type": "Person", "name": "Vijitha Herath"}
+    ],
+    "datePublished": "2026-08",
+    "isPartOf": {"@type": "PublicationEvent", "name": "2026 Moratuwa Engineering Research Conference (MERCon)", "location": "Moratuwa, Sri Lanka"},
+    "publisher": {"@type": "Organization", "name": "IEEE"},
+    "pagination": "646-651",
+    "sameAs": ["https://doi.org/10.1109/mercon71835.2026.11691356", "https://arxiv.org/abs/2607.04403"],
+    "image": "https://dineth14.github.io/Research_portfolio/assets/img/mambarefine/architecture-1600.webp"
+  }
+  </script>
+</head>
+
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <!-- site-header -->
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-name" href="../../">Dineth <span class="mid">Tharuka </span>Perera</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../../">Home</a></li>
+          <li><a href="../../#publications">Publications</a></li>
+          <li><a href="../../#research">Research</a></li>
+          <li><a href="../../Documents/Dineth_Research_CV.pdf">CV</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <!-- /site-header -->
+
+  <main id="main">
+    <header class="page-hero">
+      <div class="wrap">
+        <p class="crumbs"><a href="../../">Home</a> / <a href="../../#publications">Publications</a> / MambaRefine-CD</p>
+        <p class="label">MERCon 2026</p>
+        <h1><span class="wordmark">MambaRefine-CD</span><span class="sr-only">: </span><span class="ptitle">MambaVision with Region-Boundary Temporal Refinement</span></h1>
+        <p class="authors"><span><strong>Dineth Perera</strong></span> <span>Thaariq Firdous</span> <span>Oshadha Samarakoon</span> <span>Roshan Godaliyadda</span> <span>Parakrama Ekanayake</span> <span>Vijitha Herath</span></p>
+        <p class="affil">University of Peradeniya, Sri Lanka</p>
+        <p class="venue">2026 Moratuwa Engineering Research Conference (MERCon), pp. 646–651</p>
+        <ul class="btns">
+          <li><a class="btn btn--dark" href="https://doi.org/10.1109/mercon71835.2026.11691356"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg>Paper</a></li>
+          <li><a class="btn" href="https://arxiv.org/abs/2607.04403"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg>arXiv</a></li>
+          <li><a class="btn" href="https://github.com/Dineth14/MambaRefine-CD"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4"/></svg>Code</a></li>
+          <li><a class="btn" href="https://huggingface.co/dineth18/MambaRefine-CD"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5v9L12 21l9-4.5v-9z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg>Checkpoints</a></li>
+          <li><a class="btn" href="#citation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7H5v6h4v-2M19 7h-4v6h4v-2M9 13c0 2-1 3-3 4M19 13c0 2-1 3-3 4"/></svg>BibTeX</a></li>
+        </ul>
+        <figure class="media">
+          <div class="media-frame"><button class="zoom" type="button" data-full="../../assets/img/mambarefine/architecture-1600.webp"><img src="../../assets/img/mambarefine/architecture-1600.webp" srcset="../../assets/img/mambarefine/architecture-800.webp 800w, ../../assets/img/mambarefine/architecture-1600.webp 1600w" sizes="(max-width: 1150px) 100vw, 1100px" width="1600" height="467" alt="Architecture diagram. Two images pass through a shared MambaVision encoder. At each of four scales a D-RBI module forms paired, absolute-difference and signed-difference features and splits them into a regional stream and a Sobel-conditioned boundary stream. The regional stream is decoded by a multi-scale ARF-FPN into coarse logits; the finest boundary feature, the coarse logits and their Sobel edges feed a refinement head whose output, scaled by 0.1 tanh, is added to the coarse logits."></button></div>
+          <figcaption><b>Figure 1 from the paper.</b> A shared MambaVision encoder (1) feeds D-RBI modules (2), which split temporal evidence into a regional stream and a boundary stream. The regional stream is decoded by ARF-FPN into a coarse change map (3), and the finest boundary feature drives a bounded residual correction (4).</figcaption>
+        </figure>
+      </div>
+    </header>
+
+    <section class="band band--tight" aria-label="Headline results">
+      <div class="wrap">
+        <div class="stats">
+          <div class="stat"><p class="num">95.34<small>%</small></p><p class="lbl">changed-class F1 on WHU-CD</p><p class="ctx">Highest in Table III; Mamba-CD 95.20</p></div>
+          <div class="stat"><p class="num">91.10<small>%</small></p><p class="lbl">changed-class IoU on WHU-CD</p><p class="ctx">Highest in Table III; Mamba-CD 90.83</p></div>
+          <div class="stat"><p class="num">71.94<small>%</small></p><p class="lbl">boundary F1 on DSIFN-CD</p><p class="ctx">MambaVision-FPN baseline 61.36 (Table IV)</p></div>
+          <div class="stat"><p class="num">65.4<small>M</small></p><p class="lbl">parameters, MambaVision-S default</p><p class="ctx">The B backbone adds 0.10 F1 for about 1.7 times the parameters</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="abstract">
+      <div class="wrap">
+        <div class="head"><p class="label">Overview</p><h2 id="abstract">Abstract</h2></div>
+        <div class="measure prose abstract"><p>Binary change detection in remote sensing requires both complete changed-region localization and accurate boundary delineation. We present MambaRefine-CD, a region-boundary temporal refinement framework built on a shared MambaVision encoder. The proposed D-RBI module constructs temporal evidence from paired features, absolute differences, and signed differences, then separates it into region and Sobel-conditioned boundary streams. Region features are enhanced with CRAM-lite and decoded by an adaptive receptive-field FPN, while the finest boundary stream guides a bounded residual refinement of the coarse prediction. Experiments on DSIFN-CD and WHU-CD show strong changed-class F1 and IoU under verified evaluation settings, and ablations support the contribution of signed temporal evidence and the full region-boundary refinement pipeline.</p></div>
+      </div>
+    </section>
+
+    <section class="band band--muted" aria-labelledby="method">
+      <div class="wrap">
+        <div class="head"><p class="label">Method</p><h2 id="method">Region–boundary temporal refinement</h2><p class="lead">The four stages follow the numbering of Figure 1. Region and boundary evidence stay separate until a bounded final correction.</p></div>
+        <ol class="stages">
+          <li class="stage"><div class="stage-body"><h3>Shared encoding</h3><p>Both images pass through the same patch embedding and the same pretrained MambaVision-S encoder, giving features <math><msubsup><mi>F</mi><mn>1</mn><mi>ℓ</mi></msubsup></math> and <math><msubsup><mi>F</mi><mn>2</mn><mi>ℓ</mi></msubsup></math> at four scales, from 1/4 to 1/32 of the input resolution. Sharing weights keeps both dates in one feature space, so later differences mostly reflect scene change rather than encoder mismatch.</p></div></li>
+          <li class="stage"><div class="stage-body"><h3>Differential region–boundary interaction (D-RBI)</h3><p>At every scale, D-RBI stacks four views of the pair and compresses them with a 1×1 convolution <math><msub><mi>φ</mi><mi>ℓ</mi></msub></math>:</p>
+      <div class="equation">
+        <math display="block"><msup><mi>X</mi><mi>ℓ</mi></msup><mo>=</mo><mo>[</mo><msubsup><mi>F</mi><mn>1</mn><mi>ℓ</mi></msubsup><mo>,</mo><msubsup><mi>F</mi><mn>2</mn><mi>ℓ</mi></msubsup><mo>,</mo><mo>|</mo><msubsup><mi>F</mi><mn>2</mn><mi>ℓ</mi></msubsup><mo>−</mo><msubsup><mi>F</mi><mn>1</mn><mi>ℓ</mi></msubsup><mo>|</mo><mo>,</mo><msubsup><mi>F</mi><mn>2</mn><mi>ℓ</mi></msubsup><mo>−</mo><msubsup><mi>F</mi><mn>1</mn><mi>ℓ</mi></msubsup><mo>]</mo><mo>,</mo><mspace width="1em"/><msup><mi>D</mi><mi>ℓ</mi></msup><mo>=</mo><msub><mi>φ</mi><mi>ℓ</mi></msub><mo>(</mo><msup><mi>X</mi><mi>ℓ</mi></msup><mo>)</mo></math>
+      </div>
+      <p>The absolute difference measures how much changed; the signed difference keeps which way. Two learned gates then read the shared descriptor <math><msup><mi>D</mi><mi>ℓ</mi></msup></math>. The region gate selects evidence for the changed area. The boundary gate is computed from a Sobel response of the <em>feature</em> descriptor, not of the image, so its edge cue is tied to temporal change rather than ordinary texture:</p>
+      <div class="equation">
+        <math display="block"><msup><mi>R</mi><mi>ℓ</mi></msup><mo>=</mo><mi>σ</mi><mo>(</mo><msubsup><mi>ψ</mi><mi>r</mi><mi>ℓ</mi></msubsup><mo>(</mo><msup><mi>D</mi><mi>ℓ</mi></msup><mo>)</mo><mo>)</mo><mo>⊙</mo><msup><mi>D</mi><mi>ℓ</mi></msup><mo>,</mo><mspace width="1.5em"/><msup><mi>B</mi><mi>ℓ</mi></msup><mo>=</mo><mi>σ</mi><mo>(</mo><msubsup><mi>ψ</mi><mi>b</mi><mi>ℓ</mi></msubsup><mo>(</mo><mtext>Sobel</mtext><mo>(</mo><msup><mi>D</mi><mi>ℓ</mi></msup><mo>)</mo><mo>)</mo><mo>)</mo><mo>⊙</mo><msup><mi>D</mi><mi>ℓ</mi></msup></math>
+      </div></div></li>
+          <li class="stage"><div class="stage-body"><h3>Region decoding</h3><p>A lightweight residual spatial modulation, CRAM-lite, refines the region features at the first three scales. An adaptive receptive-field FPN (ARF-FPN) then decodes them: each scale is processed by parallel depthwise convolutions with dilations 1, 2, 4 and 8, the scales are fused top-down, and a head produces the coarse change logits <math><msub><mi>P</mi><mi>c</mi></msub></math>.</p></div></li>
+          <li class="stage"><div class="stage-body"><h3>Bounded boundary refinement</h3><p>The refinement head sees the finest boundary feature <math><msup><mi>B</mi><mn>1</mn></msup></math>, the coarse logits and a Sobel edge map of the coarse prediction, and predicts a residual <math><mi>Δ</mi><mi>P</mi></math>. The residual is squashed and scaled before it is added:</p>
+      <div class="equation">
+        <math display="block"><msub><mi>P</mi><mi>f</mi></msub><mo>=</mo><msub><mi>P</mi><mi>c</mi></msub><mo>+</mo><mn>0.1</mn><mspace width="0.2em"/><mo>tanh</mo><mo>(</mo><mi>Δ</mi><mi>P</mi><mo>)</mo></math>
+      </div>
+      <p>The bound keeps boundary evidence in the role of a correction: it can sharpen an uncertain contour, but it cannot replace the region decision.</p></div></li>
+        </ol>
+        <div class="equation equation--card"><math display="block"><mi>ℒ</mi><mo>=</mo><msub><mi>ℒ</mi><mtext>BCE</mtext></msub><mo>+</mo><msub><mi>ℒ</mi><mtext>Dice</mtext></msub><mo>+</mo><mn>0.4</mn><mspace width="0.15em"/><msub><mi>ℒ</mi><mtext>coarse</mtext></msub><mo>+</mo><mn>0.1</mn><mspace width="0.15em"/><msub><mi>ℒ</mi><mtext>boundary</mtext></msub></math><span class="note">Training objective. BCE and Dice supervise the final prediction, the coarse loss stabilizes the region decoder, and the boundary term is a Sobel-edge L1 loss for contour consistency.</span></div>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="quant-h">
+      <div class="wrap">
+        <div class="head"><p class="label">Results</p><h2 id="quant-h">Highest F1 and IoU in the WHU-CD comparison</h2><p class="lead">Changed-class metrics (%) against published change detectors on WHU-CD and DSIFN-CD.</p></div>
+        <div class="two-col" style="margin-bottom:22px">
+          <div class="panel-card"><h3 id="setup">Experimental setup</h3><ul>
+        <li><strong>DSIFN-CD</strong>: explicit split files with 2,758 / 394 / 789 train / validation / test images; the test set is evaluated as 3,156 deterministic tiles.</li>
+        <li><strong>WHU-CD</strong>: the project split of 6,096 / 762 / 762 train / validation / test patches.</li>
+        <li><strong>Training</strong>: 256×256 crops, AdamW with a cosine schedule and 2,500 warm-up iterations, batch size 8, gradient clipping at 0.5, mixed precision and EMA weights; horizontal and vertical flips only.</li>
+        <li><strong>Metrics</strong>: changed-class precision, recall, F1 and IoU, with overall accuracy (OA) for completeness. F1 and IoU are emphasized because OA is dominated by unchanged pixels. Boundary quality is measured with BF1 and boundary IoU at a 3-pixel tolerance, and with F1 inside a 3-pixel trimap around the true boundary.</li>
+      </ul></div>
+          <div class="callout callout--honest"><h3>Reading the comparison</h3><p>Literature values in Tables I and III are quoted from Peng et al.'s Mamba-CD comparison, as in the paper. DSIFN-CD split protocols differ between papers, so Table I is context, not a same-split ranking. MambaRefine-CD rows are means over three full-model runs.</p></div>
+        </div>
+        <div class="two-col">
+          <figure class="table-card"><figcaption class="table-cap"><b>Table III. WHU-CD.</b> Changed-class metrics (%). Bold marks the best value in each column.</figcaption><div class="table-scroll"><table>
+          <thead><tr><th>Method</th><th>Pre</th><th>Rec</th><th>F1</th><th>IoU</th><th>OA</th></tr></thead>
+          <tbody>
+            <tr><td>FC-EF</td><td>71.63</td><td>67.25</td><td>69.37</td><td>53.11</td><td>97.61</td></tr>
+            <tr><td>STANet</td><td>79.37</td><td>85.50</td><td>82.32</td><td>69.95</td><td>98.52</td></tr>
+            <tr><td>SNUNet</td><td>85.60</td><td>81.49</td><td>83.50</td><td>71.67</td><td>98.71</td></tr>
+            <tr><td>IFNet</td><td class="best">96.91</td><td>73.19</td><td>83.40</td><td>71.52</td><td>98.83</td></tr>
+            <tr><td>ChangeFormer</td><td>91.83</td><td>88.02</td><td>89.88</td><td>81.63</td><td>99.12</td></tr>
+            <tr><td>BiFA</td><td>95.15</td><td>93.60</td><td>94.37</td><td>89.34</td><td>99.56</td></tr>
+            <tr><td>RSM-CD</td><td>93.37</td><td>90.42</td><td>91.87</td><td>84.96</td><td>–</td></tr>
+            <tr><td>SChanger</td><td>94.62</td><td>91.83</td><td>93.20</td><td>87.27</td><td>–</td></tr>
+            <tr><td>CDMamba</td><td>95.58</td><td>92.01</td><td>93.76</td><td>88.26</td><td>99.51</td></tr>
+            <tr><td>Mamba-CD</td><td>96.52</td><td>93.91</td><td>95.20</td><td>90.83</td><td class="best">99.62</td></tr>
+            <tr class="ours"><td>MambaRefine-CD</td><td>95.79</td><td class="best">94.90</td><td class="best">95.34</td><td class="best">91.10</td><td>99.56</td></tr>
+          </tbody>
+        </table></div></figure>
+          <figure class="table-card"><figcaption class="table-cap"><b>Table I. DSIFN-CD, contextual comparison.</b> Changed-class metrics (%). Not a strict same-split ranking.</figcaption><div class="table-scroll"><table>
+          <thead><tr><th>Method</th><th>Pre</th><th>Rec</th><th>F1</th><th>IoU</th><th>OA</th></tr></thead>
+          <tbody>
+            <tr><td>FC-Siam-Conc</td><td>66.45</td><td>54.21</td><td>59.71</td><td>42.56</td><td>87.57</td></tr>
+            <tr><td>SNUNet</td><td>60.60</td><td>72.89</td><td>66.18</td><td>49.45</td><td>87.34</td></tr>
+            <tr><td>ChangeFormer</td><td>88.48</td><td>84.94</td><td>86.67</td><td>76.48</td><td>95.56</td></tr>
+            <tr><td>BiFA</td><td>73.99</td><td>68.87</td><td>71.34</td><td>55.45</td><td>90.80</td></tr>
+            <tr><td>FTAN</td><td>90.54</td><td>88.61</td><td>89.56</td><td>81.10</td><td>–</td></tr>
+            <tr><td>ADSFNet</td><td>94.79</td><td>95.24</td><td>95.01</td><td>90.50</td><td>98.30</td></tr>
+            <tr><td>Mamba-CD</td><td class="best">95.60</td><td>95.61</td><td>95.61</td><td>91.69</td><td class="best">98.51</td></tr>
+            <tr class="ours"><td>MambaRefine-CD</td><td>95.47</td><td class="best">95.87</td><td class="best">95.67</td><td class="best">91.71</td><td>96.98</td></tr>
+          </tbody>
+        </table></div></figure>
+        </div>
+        <div class="finding"><p>On WHU-CD, MambaRefine-CD reaches the highest F1 and IoU in the comparison, while Mamba-CD keeps higher precision and OA. On DSIFN-CD its F1 and IoU are on par with Mamba-CD's reported values; given the protocol differences, the paper does not claim an improvement there.</p></div>
+
+        <div class="finding"><h3 id="ablation">Ablation on DSIFN-CD</h3></div>
+        <figure class="table-card"><figcaption class="table-cap"><b>Table II.</b> Components added one at a time; clean DSIFN-CD split, 50k iterations. Single runs where repeats were unavailable.</figcaption><div class="table-scroll"><table>
+          <thead><tr><th>ID</th><th class="txt">Variant</th><th class="txt">Added component</th><th>Params (M)</th><th>F1</th><th>IoU</th><th>OA</th></tr></thead>
+          <tbody>
+            <tr><td>A0</td><td class="txt">FPN baseline</td><td class="txt">SimpleCNN encoder</td><td>7.84</td><td>76.63</td><td>62.12</td><td>83.80</td></tr>
+            <tr><td>A1</td><td class="txt">MambaVision-S + FPN</td><td class="txt">MambaVision encoder</td><td>53.54</td><td>93.21</td><td>87.28</td><td>95.72</td></tr>
+            <tr><td>A2</td><td class="txt">+ D-RBI, unsigned</td><td class="txt">Absolute-difference D-RBI</td><td>54.98</td><td>93.33</td><td>87.50</td><td>95.35</td></tr>
+            <tr><td>A3</td><td class="txt">+ Signed difference</td><td class="txt">Signed temporal stream</td><td>55.34</td><td>94.28</td><td>89.19</td><td>95.99</td></tr>
+            <tr><td>A4</td><td class="txt">+ ARF-FPN</td><td class="txt">Adaptive receptive-field decoder</td><td>65.12</td><td>94.36</td><td>89.32</td><td>96.05</td></tr>
+            <tr><td>A5</td><td class="txt">+ Boundary residual</td><td class="txt">Bounded residual head</td><td>65.19</td><td>93.59</td><td>87.94</td><td>95.53</td></tr>
+            <tr class="ours"><td>A6</td><td class="txt">Full model</td><td class="txt">CRAM-lite + auxiliary and boundary losses</td><td>65.40</td><td class="best">95.67</td><td class="best">91.71</td><td class="best">96.98</td></tr>
+          </tbody>
+        </table></div></figure>
+        <div class="finding"><p>The MambaVision encoder gives the largest single gain over the CNN baseline. The unsigned D-RBI alone barely changes the result, while adding the signed difference helps, which supports keeping temporal direction. The boundary residual head on its own (A5) does not help; it pays off only together with CRAM-lite and the auxiliary and boundary losses (A6). The evidence therefore supports the full pipeline, not every module in isolation.</p></div>
+
+        <div class="finding"><h3 id="boundary">Boundary quality</h3></div>
+        <figure class="table-card"><figcaption class="table-cap"><b>Table IV. Boundary-aware evaluation</b> (%), 3-pixel tolerance. Region metrics here come from the checkpoints used for boundary evaluation, so A4 differs slightly from Table II. Bold marks the best DSIFN-CD variant; the WHU-CD row is a different dataset.</figcaption><div class="table-scroll"><table>
+          <thead><tr><th>Variant</th><th>F1</th><th>IoU</th><th>BF1</th><th>Boundary IoU</th><th>Trimap F1</th></tr></thead>
+          <tbody>
+            <tr><td>A1 MambaVision-FPN</td><td>93.21</td><td>87.28</td><td>61.36</td><td>38.41</td><td>68.02</td></tr>
+            <tr><td>A4 + ARF-FPN</td><td>93.71</td><td>88.16</td><td>65.94</td><td>42.06</td><td>70.27</td></tr>
+            <tr><td>A5 + Boundary residual</td><td>93.59</td><td>87.94</td><td>65.14</td><td>41.37</td><td>69.98</td></tr>
+            <tr class="ours"><td>A6 Full model (DSIFN-CD)</td><td class="best">95.67</td><td class="best">91.71</td><td class="best">71.94</td><td class="best">47.39</td><td class="best">72.93</td></tr>
+            <tr class="sep"><td>Full model (WHU-CD)</td><td>95.15</td><td>90.76</td><td>89.49</td><td>71.37</td><td>87.01</td></tr>
+          </tbody>
+        </table></div></figure>
+        <div class="finding"><p>Against the MambaVision-FPN baseline, the full model raises BF1 from 61.36 to 71.94 and boundary IoU from 38.41 to 47.39 on DSIFN-CD. Boundary metrics are not compared with Mamba-CD, because its prediction masks and checkpoints were not available.</p></div>
+
+        <div class="finding"><h3 id="scaling">Backbone size and cost</h3></div>
+        <figure class="table-card"><figcaption class="table-cap"><b>Table V.</b> Full MambaRefine-CD with each MambaVision variant on DSIFN-CD.</figcaption><div class="table-scroll"><table>
+          <thead><tr><th>Backbone</th><th>Params (M)</th><th>GFLOPs</th><th>F1</th><th>IoU</th><th>OA</th></tr></thead>
+          <tbody>
+            <tr><td>MambaVision-T</td><td>46.80</td><td>50.05</td><td>94.58</td><td>89.72</td><td>96.24</td></tr>
+            <tr class="ours"><td>MambaVision-S (default)</td><td>65.40</td><td>64.08</td><td>95.67</td><td>91.71</td><td>96.98</td></tr>
+            <tr><td>MambaVision-B</td><td>113.44</td><td>109.15</td><td class="best">95.77</td><td class="best">91.89</td><td class="best">97.07</td></tr>
+          </tbody>
+        </table></div></figure>
+        <div class="finding"><p>MambaVision-B adds 0.10 F1 for roughly 1.7 times the parameters, so MambaVision-S is the default.</p></div>
+      </div>
+    </section>
+
+    <section class="band band--muted" aria-labelledby="qual-h">
+      <div class="wrap">
+        <div class="head"><p class="label">Qualitative results</p><h2 id="qual-h">Change maps on DSIFN-CD and WHU-CD</h2><p class="lead">The viewer below uses the panels of the paper's Figure 2. Drag the divider to compare the two dates, and switch the right-hand panel between the ground truth, a baseline, MambaRefine-CD's prediction, its error map and a boundary overlay.</p></div>
+        <div class="demo"><div class="viewer" data-cd-viewer data-base="../../assets/img/mambarefine/viewer/">
+        <div class="controls">
+          <fieldset>
+            <legend>Example</legend>
+            <div class="chips">
+              <label><input type="radio" name="cd-sample" value="dsifn-1"><span>DSIFN 1</span></label>
+              <label><input type="radio" name="cd-sample" value="dsifn-2" checked><span>DSIFN 2</span></label>
+              <label><input type="radio" name="cd-sample" value="dsifn-3"><span>DSIFN 3</span></label>
+              <label><input type="radio" name="cd-sample" value="dsifn-4"><span>DSIFN 4</span></label>
+              <label><input type="radio" name="cd-sample" value="whu-1"><span>WHU 1</span></label>
+              <label><input type="radio" name="cd-sample" value="whu-2"><span>WHU 2</span></label>
+              <label><input type="radio" name="cd-sample" value="whu-3"><span>WHU 3</span></label>
+              <label><input type="radio" name="cd-sample" value="whu-4"><span>WHU 4</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Right panel</legend>
+            <div class="chips">
+              <label><input type="radio" name="cd-layer" value="gt"><span>Ground truth</span></label>
+              <label><input type="radio" name="cd-layer" value="baseline"><span>Baseline</span></label>
+              <label><input type="radio" name="cd-layer" value="ours" checked><span>MambaRefine-CD</span></label>
+              <label><input type="radio" name="cd-layer" value="error"><span>Error map</span></label>
+              <label><input type="radio" name="cd-layer" value="boundary"><span>Boundaries</span></label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="panels">
+          <figure class="panel">
+            <div class="frame" data-role="swipe">
+              <img data-role="t1" src="../../assets/img/mambarefine/viewer/dsifn-2-t1.webp" width="560" height="560" alt="">
+              <img class="swipe-top" data-role="t2" src="../../assets/img/mambarefine/viewer/dsifn-2-t2.webp" width="560" height="560" alt="">
+              <span class="swipe-line" aria-hidden="true"></span>
+              <span class="tag tag--l">T1 before</span><span class="tag tag--r">T2 after</span>
+            </div>
+            <label class="range-row">Divider <input type="range" min="0" max="100" value="50" data-role="split"></label>
+          </figure>
+          <figure class="panel">
+            <div class="frame"><img class="mask" data-role="layer" src="../../assets/img/mambarefine/viewer/dsifn-2-ours.webp" width="560" height="560" alt=""></div>
+            <figcaption data-role="layer-cap">MambaRefine-CD prediction</figcaption>
+          </figure>
+        </div>
+        <ul class="legend" aria-label="Error map and boundary colours">
+          <li><span class="swatch" style="background:#fff"></span>True positive</li>
+          <li><span class="swatch" style="background:#000"></span>True negative</li>
+          <li><span class="swatch" style="background:#db3333"></span>False positive</li>
+          <li><span class="swatch" style="background:#33b54f"></span>False negative</li>
+          <li><span class="swatch" style="background:#fedc00"></span>Ground-truth boundary</li>
+          <li><span class="swatch" style="background:#00dcdc"></span>Predicted boundary</li>
+        </ul>
+        </div></div>
+        <figure class="figure"><div class="fig-wrap"><button class="zoom" type="button" data-full="../../assets/img/mambarefine/qualitative-dsifn.webp"><img src="../../assets/img/mambarefine/qualitative-dsifn.webp" width="1600" height="1078" loading="lazy" alt="Four DSIFN-CD examples in seven columns: image at T1, image at T2, ground truth, baseline prediction, MambaRefine-CD prediction, error map, and boundary overlay."></button></div><figcaption><b>DSIFN-CD</b>, as released with the paper. White, black, red and green mark true positives, true negatives, false positives and false negatives; yellow and cyan outlines are the ground-truth and predicted boundaries. The paper does not name the model in the baseline column.</figcaption></figure>
+        <figure class="figure"><div class="fig-wrap"><button class="zoom" type="button" data-full="../../assets/img/mambarefine/qualitative-whu.webp"><img src="../../assets/img/mambarefine/qualitative-whu.webp" width="1600" height="1126" loading="lazy" alt="Four WHU-CD examples in the same seven-column layout."></button></div><figcaption><b>WHU-CD</b>, same layout. Insets in the T2 column are part of the original figure.</figcaption></figure>
+        <div class="callout callout--honest measure"><h3>Where it still fails</h3><p>The released examples show failures as well as successes. In WHU example 2, the model recovers only part of a changed building and leaves a large false-negative region. In DSIFN example 1, it adds a false-positive region at the tile edge, and in DSIFN example 4 the predicted mask merges nearby structures and misses parts of the ground-truth outlines.</p></div>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="citation">
+      <div class="wrap">
+        <div class="head"><p class="label">Citation</p><h2 id="citation">BibTeX</h2></div>
+        <div class="code-card"><div class="bar"><i></i><i></i><i></i><span class="ttl">bibtex</span></div><pre id="bib">@inproceedings{perera2026mambarefine,
+  author    = {Perera, Dineth and Firdous, Thaariq and Samarakoon, Oshadha and
+               Godaliyadda, Roshan and Ekanayake, Parakrama and Herath, Vijitha},
+  title     = {{MambaRefine-CD}: {MambaVision} with Region-Boundary
+               Temporal Refinement},
+  booktitle = {2026 Moratuwa Engineering Research Conference (MERCon)},
+  pages     = {646--651},
+  year      = {2026},
+  publisher = {IEEE},
+  doi       = {10.1109/MERCon71835.2026.11691356}
+}</pre><button class="copy" type="button" data-copy="bib">Copy</button></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- site-footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><span class="f-name">Dineth Tharuka Perera</span><br>Department of Electrical and Electronic Engineering, University of Peradeniya</p>
+      <p>&copy; 2026 Dineth Tharuka Perera<br>Last updated December 2026</p>
+    </div>
+  </footer>
+  <!-- /site-footer -->
+</body>
+</html>

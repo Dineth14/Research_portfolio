@@ -1,0 +1,141 @@
+% Research CV of Dineth Perera. Build: pdflatex Dineth_Research_CV.tex (twice), then copy the PDF to ../Documents/.
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=1.55cm,top=1.4cm,bottom=1.7cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{enumitem}
+\usepackage{amssymb}
+\usepackage{needspace}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{ink}{HTML}{1F2A36}
+\definecolor{accent}{HTML}{1B6A8A}
+\definecolor{soft}{HTML}{5A6B78}
+\definecolor{rulec}{HTML}{B8C6CF}
+
+\hypersetup{pdftitle={Dineth Perera - Research CV 2026}, pdfauthor={Dineth Perera}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\color{ink}
+
+\titleformat{\section}{\large\bfseries\color{ink}}{}{0pt}{\sectionrule}
+\newcommand{\sectionrule}[1]{#1\ \color{rulec}\leaders\hrule height .45ex depth -.4ex\hfill\kern0pt}
+\titlespacing*{\section}{0pt}{9pt}{4pt}
+
+\setlist[itemize]{leftmargin=1.1em, itemsep=1pt, topsep=1pt, partopsep=0pt, parsep=0pt, label={\color{accent}\tiny$\blacksquare$}}
+
+\newcommand{\sep}{\enspace{\color{rulec}|}\enspace}
+\newcommand{\dotsep}{\enspace{\color{accent}\textbullet}\enspace}
+\newcommand{\link}[2]{\href{#1}{\color{accent}#2}}
+\newcommand{\entry}[2]{\needspace{7\baselineskip}\par\vspace{4pt}\textbf{#1}\hfill{\small\color{accent}#2}\par\vspace{1pt}}
+\newcommand{\sub}[1]{{\small\color{soft}#1}\par\vspace{1pt}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small\color{soft}Dineth Perera \enspace/\enspace Research CV}
+\fancyfoot[R]{\small\color{soft}\thepage\ / \pageref{LastPage}}
+
+\begin{document}
+
+{\fontsize{26}{30}\selectfont\bfseries Dineth Perera}\par\vspace{4pt}
+{\color{soft}Electrical \& Electronic Engineering Undergraduate\sep Computer Vision \& Remote Sensing}\par\vspace{6pt}
+{\small\link{mailto:e21291@eng.pdn.ac.lk}{e21291@eng.pdn.ac.lk}\sep\link{mailto:dp18perera@gmail.com}{dp18perera@gmail.com}\sep Sri Lanka\sep\link{https://dineth14.github.io/Research_portfolio/}{Research Portfolio}\sep\link{https://github.com/Dineth14}{GitHub}\sep\link{https://scholar.google.com/citations?hl=en&user=MxZgkDYAAAAJ}{Google Scholar}}\par
+\vspace{4pt}{\color{accent}\rule{\linewidth}{.8pt}}
+
+\section{Research Profile}
+Final-year B.Sc.\ Engineering (Hons) undergraduate researcher in Electrical and Electronic Engineering at the University of Peradeniya (\textbf{GPA 3.74/4.00}), supervised by Prof.\ Roshan Godaliyadda and Prof.\ Parakrama Ekanayake. Research interests in computer vision, signal processing and machine learning, particularly visual representation learning, semantic segmentation, change detection, visual encoder architectures and domain generalization, with a current focus on remote sensing and Earth observation. Seeking visiting research and research internship opportunities from May to October 2027; open to remote research collaborations and PhD opportunities commencing in 2028.
+
+\section{Research Interests}
+Computer vision\sep Visual representation learning\sep Semantic segmentation\sep Change detection\\
+Visual encoder architectures\sep Domain generalization\sep Remote sensing \& Earth observation
+
+\section{Education}
+\entry{University of Peradeniya, Sri Lanka}{2023 -- Present}
+B.Sc.\ Engineering (Hons), Electrical and Electronic Engineering\hfill\textbf{GPA: 3.74/4.00}\par\vspace{4pt}
+\entry{Dharmaraja College, Kandy, Sri Lanka}{2021}
+G.C.E.\ Advanced Level, Physical Science\sep National rank \textbf{68 / 33,745}\sep District rank \textbf{4}\sep Z-score \textbf{2.62}
+
+\section{Publications \& Manuscript}
+\entry{[1] MambaRefine-CD: MambaVision with Region--Boundary Temporal Refinement}{\link{https://doi.org/10.1109/MERCon71835.2026.11691356}{Paper}\enspace\link{https://arxiv.org/abs/2607.04403}{arXiv}}
+{\small\textbf{Dineth Perera}, Thaariq Firdous, Oshadha Samarakoon, Roshan Godaliyadda, Parakrama Ekanayake, Vijitha Herath.}\par
+\sub{2026 Moratuwa Engineering Research Conference (MERCon), pp.~646--651\dotsep Published in IEEE Xplore}
+\vspace{3pt}
+\textbf{[2] A Controlled Benchmark of Visual State-Space Backbones with Domain-Shift and Boundary Analysis for Remote-Sensing Segmentation}\hfill{\small\link{https://doi.org/10.1109/IGARSS60577.2026.11730911}{Paper}\enspace\link{https://arxiv.org/abs/2604.18721}{arXiv}}\par
+{\small Nichula Wasalathilaka, \textbf{Dineth Perera}, Oshadha Samarakoon, Buddhi Wijenayake, Roshan Godaliyadda, Vijitha Herath, Parakrama Ekanayake.}\par
+\sub{2026 IEEE International Geoscience and Remote Sensing Symposium (IGARSS), pp.~6155--6159\dotsep Published in IEEE Xplore}
+\vspace{3pt}
+\textbf{[3] ORBIT-Mamba: Training-Only Boundary Supervision for Binary Change Detection in Remote Sensing Images}\par
+\sub{Journal manuscript\dotsep Under review at IEEE Transactions on Geoscience and Remote Sensing (TGRS)}
+
+\section{Research Experience}
+\entry{Bi-Temporal Change Detection \& Objective-Conditioned Representation Learning}{2026 -- Present}
+\sub{Undergraduate Research\dotsep University of Peradeniya}
+\begin{itemize}
+  \item Developed and evaluated \textbf{MambaRefine-CD}, using a shared MambaVision encoder and separate region/boundary processing streams to model bi-temporal evidence [1].
+  \item Investigated \textbf{region--boundary temporal specialization} in ORBIT-Mamba; tested operator choices through a controlled $\mathbf{7\times7}$ study of alternative region and boundary representations [3].
+  \item Conducted \textbf{147 frozen cross-dataset evaluations} from 49 configurations across SYSU-CD, WHU-CD, and LEVIR-CD+, checking semantic and boundary quality alongside source-validation selection.
+\end{itemize}
+\vspace{3pt}
+\entry{Visual State-Space Backbone Evaluation for Remote-Sensing Segmentation}{2025 -- 2026}
+\sub{Undergraduate Research\dotsep University of Peradeniya}
+\begin{itemize}
+  \item Benchmarked \textbf{VMamba, MambaVision, and Spatial-Mamba} with controlled decoders, input features, preprocessing, and training protocols on LoveDA and ISPRS Potsdam [2].
+  \item Analyzed in-domain accuracy, cross-domain transfer, \textbf{boundary quality}, and computational efficiency to isolate architectural effects from experimental confounders.
+\end{itemize}
+
+\needspace{10\baselineskip}\section{Ongoing Research}
+\entry{Beyond Accuracy: Understanding Visual Encoder Capabilities, Failure Modes, and Geographical Generalization in Remote Sensing}{Ongoing}
+\sub{Working title\dotsep Ongoing IEEE JSTARS journal extension of IGARSS 2026 [2]}
+\begin{itemize}
+  \item Controlled comparison of convolutional, Transformer, visual state-space and hybrid encoders for remote sensing semantic segmentation on LoveDA and a second, geographically diverse dataset.
+  \item Studying boundary and interior accuracy, geometric fidelity, robustness, geographical generalization and representation-level diagnostics of encoder failure.
+\end{itemize}
+\vspace{3pt}
+\entry{Multi-Hazard Bi-Temporal Remote Sensing Dataset}{2026 -- Present}
+\begin{itemize}
+  \item Expanding a disaster imagery collection (flood, wildfire, tsunami); designing synthetic pre/post image generation and evaluation for rare events, including landslides.
+  \item Investigating pixel-aligned annotation checks, geographic consistency, and real-only versus synthetic-assisted training under distribution shift.
+\end{itemize}
+\vspace{3pt}
+\entry{Design-Based Active Auditing for Satellite-Derived Area \& Damage Estimation}{Prospective}
+\begin{itemize}
+  \item Problem formulation: statistically reliable estimation of satellite-derived area and damage through spatially structured, cost-efficient human auditing.
+\end{itemize}
+
+\section{Robotics, Embedded AI \& Applied Projects}
+\entry{Omni-Robot: Four-Wheel Omnidirectional Control Stack}{\link{https://github.com/Dineth14/Omni-robot}{GitHub}}
+\begin{itemize}
+  \item Implemented joystick-driven holonomic wheel-velocity mapping, \textbf{C++} control nodes, and a standalone \textbf{NVIDIA Jetson/Python} controller communicating with Arduino motor-driver firmware.
+  \item Added dead-zone handling, wheel-velocity limiting, and serial command/control pathways for a four-wheel mobile robot.
+\end{itemize}
+\entry{Elephant Presence Detection from Infrasound}{\link{https://github.com/Dineth14/elephant-detection-system-using-infrasound-vibrations}{GitHub}}
+\begin{itemize}
+  \item Developed an \textbf{ESP32-based} acoustic monitoring prototype for low-frequency elephant vocalizations: digital filtering, FFT-derived features, on-device \textbf{k-NN classification}, and a Python interface for labeling and visualization.
+  \item Designed as a potential \textbf{human--elephant conflict early-warning} tool; field-scale detection reliability remains to be validated.
+\end{itemize}
+\entry{InspectPin AI: Wearable Multimodal Assistance Prototype}{\link{https://github.com/Dineth14/InspectPin}{GitHub}}
+\begin{itemize}
+  \item Developed an \textbf{ESP32-S3} wearable audio/camera interface linked to a Python inference backend, supporting voice interaction, image capture, and spoken feedback; visual recognition validation remains in progress.
+\end{itemize}
+\entry{ESP32 Real-Time Noise Logger \& Edge Classification}{\link{https://github.com/Dineth14/ESP32-Real-Time-Noise-Logger}{GitHub}}
+\begin{itemize}
+  \item Built embedded audio sensing and processing with digital filters, FFT-based features, an on-device \textbf{k-NN} classifier, and a Python monitoring/labeling interface.
+\end{itemize}
+
+\section{Technical Expertise}
+\textbf{Programming \& research tools:} Python, C/C++, MATLAB, Git, Linux, \LaTeX; PyTorch and OpenCV; working familiarity with TensorFlow.\par\vspace{2pt}
+\textbf{Visual ML:} CNNs, Vision Transformers, Mamba/visual state-space models, semantic segmentation, binary change detection, visual representation learning.\par\vspace{2pt}
+\textbf{Experimental methods:} Reproducible model training, ablations, controlled benchmarking, cross-dataset evaluation, GPU experimentation.\par\vspace{2pt}
+\textbf{Embedded \& signals:} Arduino, ESP32, NVIDIA Jetson, serial protocols, FFT/PSD, signal feature extraction.
+
+\section{Honors \& Activities}
+\textbf{Academic distinctions:} S.J.\ Munasinghe Memorial Prize (highest A/L Z-score); P.D.S.\ Kularathne and N.B.M.\ Mediweka Memorial Prizes (best student selected to the Faculty of Engineering), Dharmaraja College.\par\vspace{2pt}
+\textbf{Activities:} Central Link Toastmasters Club (2023--2026); national-level violin performance awards; school and provincial cricket representation.
+
+\end{document}
