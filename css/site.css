@@ -119,12 +119,9 @@ strong, b { font-weight: 600; }
 .paper { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 32px; align-items: start; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
 .paper-fig { margin: 0; }
 .paper-fig a { display: block; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: var(--surface-2); }
-.paper-fig img { width: 100%; aspect-ratio: 912 / 606; transition: transform .5s; }
+.paper-fig img { width: 100%; transition: transform .5s; }
 .paper-fig a:hover img { transform: scale(1.025); }
 .paper-fig figcaption { margin-top: 8px; font-size: .8rem; line-height: 1.45; color: var(--muted); }
-.paper-fig--status { display: flex; flex-direction: column; justify-content: center; gap: 6px; aspect-ratio: 912 / 606; padding: 24px; border-radius: 10px; border: 1px dashed var(--line-2); background: var(--surface-2); }
-.paper-fig--status p { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.5; }
-.paper-fig--status .st { font: 700 1.05rem/1.3 var(--head); color: var(--ink); }
 .kicker { font: 600 .76rem/1.3 var(--head); letter-spacing: .1em; text-transform: uppercase; color: var(--brand); margin: 2px 0 8px; }
 .kicker .st { color: var(--muted); }
 .paper h3 { font-size: 1.22rem; font-weight: 700; line-height: 1.3; margin-bottom: 8px; letter-spacing: -.005em; }
@@ -437,12 +434,7 @@ ul.plain li { color: var(--ink-2); line-height: 1.6; margin-bottom: 6px; }
 
 /* refinement pass 2 */
 .site-name { white-space: nowrap; }
-.paper-fig--status { align-items: center; text-align: center; }
-.paper-fig--status .st { display: inline-flex; align-items: center; gap: 8px; font: 600 .85rem/1 var(--head); color: var(--brand); background: var(--surface-3); border-radius: 999px; padding: 7px 14px; }
-.paper-fig--status .st::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--brand); }
-.paper-fig--status p:not(.st) { max-width: 260px; }
 @media (max-width: 760px) {
-  .paper-fig--status { aspect-ratio: auto; padding: 16px; }
   .site-name { font-size: .95rem; }
   .site-nav a { padding: 8px 6px; }
 }
