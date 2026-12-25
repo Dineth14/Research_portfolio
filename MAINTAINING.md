@@ -6,7 +6,7 @@ Plain HTML, one stylesheet and one small script. There is no framework and no bu
 
 ```
 index.html                                  homepage
-research/orbit-mamba/                       overview of the manuscript under review
+research/orbit-mamba/                       overview of the arXiv preprint under review at IEEE TGRS
 research/mambarefine-cd/                    MERCon 2026 paper page
 research/visual-encoders/igarss/            IGARSS 2026 paper page
 research/visual-encoders/jstars-extension/  ongoing JSTARS extension
@@ -60,8 +60,8 @@ Each page has empty marker pairs, `<!-- site-header --><!-- /site-header -->` an
 ## Common edits
 
 - **News item.** Copy an `<li>` in the News list on `index.html`. Newest first, real dates only, three to five items.
-- **New publication.** Copy an `<article class="pub">` block on `index.html` (thumbnail, title, authors with your name in `<strong>`, venue and status in words, one or two sentences, links).
-- **ORBIT-Mamba accepted.** Update the venue on `index.html` and `research/orbit-mamba/`, add the authors, and add figures, results and code only once the paper is public. Replace the text thumbnail with a published figure.
+- **New publication.** Copy an `<article class="paper">` block on `index.html` (thumbnail, title, authors with your name in `<strong>`, venue, status, summary and links). Link the title to the portfolio overview and use the Project Page button for the official companion site.
+- **ORBIT-Mamba status.** Keep the homepage, `research/orbit-mamba/`, and the CV synchronized. The manuscript is under review at IEEE TGRS and the preprint is available as [arXiv:2612.32018](https://arxiv.org/abs/2612.32018).
 - **JSTARS extension.** Name the encoders and the second dataset, and add numbers, only once they are approved for release.
 - **CV.** Edit `cv/Dineth_Research_CV.tex`, run `pdflatex` twice, and copy the PDF to `Documents/`.
 - **"Last updated"** is in the footer template in `tools/sync_chrome.py`.

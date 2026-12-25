@@ -31,7 +31,10 @@
 .ph-orbit .status-pill { background: rgba(194, 155, 113, .12); color: #e5c9a6; border: 1px solid rgba(194, 155, 113, .35); font-weight: 500; }
 .ph-orbit .status-pill::before { background: var(--copper); box-shadow: 0 0 0 4px rgba(194, 155, 113, .18); }
 .ph-orbit .status-pill em { color: #f3e2cc; }
+.ph-orbit .authors { max-width: 640px; margin-left: 0; color: #c9d5e2; }
+.ph-orbit .authors strong { color: #f1f4fa; }
 .ph-orbit .affil { color: #93a7bd; font-weight: 500; margin: 0; }
+.ph-orbit .btns { justify-content: flex-start; margin-top: 18px; }
 .proj--orbit .band--short { padding: 64px 0 80px; }
 .proj--orbit .overview { max-width: 1000px; display: grid; grid-template-columns: 200px minmax(0, 1fr); column-gap: 56px; }
 .proj--orbit .overview > * { grid-column: 2; }

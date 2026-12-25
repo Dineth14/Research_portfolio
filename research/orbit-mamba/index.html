@@ -3,16 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ORBIT-Mamba: Training-Only Boundary Supervision for Binary Change Detection in Remote Sensing Images</title>
-  <meta name="description" content="Overview of ORBIT-Mamba, a binary change detection manuscript under review at IEEE Transactions on Geoscience and Remote Sensing.">
+  <title>ORBIT-Mamba: Objective-Specific Temporal Representations and Training-Only Boundary Supervision for Remote Sensing Change Detection</title>
+  <meta name="description" content="ORBIT-Mamba is under review at IEEE Transactions on Geoscience and Remote Sensing (TGRS). The remote sensing change detection preprint is available on arXiv (2612.32018).">
   <link rel="canonical" href="https://dineth14.github.io/Research_portfolio/research/orbit-mamba/">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="ORBIT-Mamba: Training-Only Boundary Supervision for Binary Change Detection in Remote Sensing Images">
-  <meta property="og:description" content="Overview of ORBIT-Mamba, a binary change detection manuscript under review at IEEE Transactions on Geoscience and Remote Sensing.">
+  <meta property="og:title" content="ORBIT-Mamba: Objective-Specific Temporal Representations and Training-Only Boundary Supervision for Remote Sensing Change Detection">
+  <meta property="og:description" content="Under review at IEEE Transactions on Geoscience and Remote Sensing (TGRS). Preprint available on arXiv (2612.32018).">
   <meta property="og:url" content="https://dineth14.github.io/Research_portfolio/research/orbit-mamba/">
   <meta property="og:image" content="https://dineth14.github.io/Research_portfolio/assets/og/home.png">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="citation_title" content="ORBIT-Mamba: Objective-Specific Temporal Representations and Training-Only Boundary Supervision for Remote Sensing Change Detection">
+  <meta name="citation_author" content="Dineth Perera">
+  <meta name="citation_author" content="Thaariq Firdous">
+  <meta name="citation_author" content="Oshadha Samarakoon">
+  <meta name="citation_author" content="Roshan Godaliyadda">
+  <meta name="citation_author" content="Vijitha Herath">
+  <meta name="citation_author" content="Parakrama Ekanayake">
+  <meta name="citation_arxiv_id" content="2612.32018">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&amp;family=Noto+Sans:ital,wght@0,400;0,600;1,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
@@ -42,11 +50,15 @@
     <header class="page-hero page-hero--short ph-orbit">
       <div class="wrap">
         <p class="crumbs"><a href="../../">Home</a> / <a href="../../#publications">Publications</a> / ORBIT-Mamba</p>
-        <p class="label">IEEE TGRS</p>
-        <h1><span class="wordmark">ORBIT-Mamba</span><span class="sr-only">: </span><span class="ptitle">Training-Only Boundary Supervision for Binary Change Detection in Remote Sensing Images</span></h1>
-        <p class="status-pill">Manuscript under review at <em>IEEE Transactions on Geoscience and Remote Sensing</em></p>
+        <p class="label">arXiv preprint</p>
+        <h1><span class="wordmark">ORBIT-Mamba</span><span class="sr-only">: </span><span class="ptitle">Objective-Specific Temporal Representations and Training-Only Boundary Supervision for Remote Sensing Change Detection</span></h1>
+        <p class="status-pill">Under review at <em>IEEE Transactions on Geoscience and Remote Sensing</em> (TGRS)</p>
+        <p class="authors"><strong>Dineth Perera</strong>, Thaariq Firdous, Oshadha Samarakoon, Roshan Godaliyadda, Vijitha Herath, Parakrama Ekanayake</p>
         <p class="affil">University of Peradeniya, Sri Lanka</p>
-        
+        <ul class="btns">
+          <li><a class="btn" href="https://oshadha345.github.io/ORBIT-Mamba-page/#overview">Project Page</a></li>
+          <li><a class="btn" href="https://arxiv.org/abs/2612.32018">arXiv</a></li>
+        </ul>
       </div>
     </header>
 
@@ -57,10 +69,10 @@
       <p>ORBIT-Mamba investigates objective-specific bi-temporal representations for region recognition and boundary delineation. Region and boundary learning receive separately configurable temporal evidence from a shared encoder, and boundary supervision shapes that encoder during training only: the boundary branch is removed at inference, so the deployed model carries no extra cost.</p>
 
       <h2 id="related">Relation to published work</h2>
-      <p>The work follows <a href="../mambarefine-cd/">MambaRefine-CD</a> (MERCon 2026), which separates temporal evidence into region and boundary streams and applies a bounded boundary correction at inference, and our <a href="../visual-encoders/igarss/">IGARSS 2026 benchmark</a>, which found boundary delineation to be the dominant failure mode under distribution shift.</p>
+      <p>The work follows <a href="https://oshadha345.github.io/MambaRefine-page/">MambaRefine-CD</a> (MERCon 2026), which separates temporal evidence into region and boundary streams and applies a bounded boundary correction at inference, and our <a href="https://oshadha345.github.io/SSM-Bench-page/">IGARSS 2026 benchmark</a>, which found boundary delineation to be the dominant failure mode under distribution shift.</p>
 
       <h2 id="status">Status</h2>
-      <p>The manuscript is under review. The paper, author list, results and code will be linked here after the review concludes.</p>
+      <p>The manuscript was submitted to IEEE Transactions on Geoscience and Remote Sensing (TGRS) and is under review. The <a href="https://arxiv.org/abs/2612.32018">public preprint (arXiv:2612.32018)</a> includes the full methodology and results.</p>
       </div>
     </section>
   </main>
